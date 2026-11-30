@@ -76,7 +76,37 @@ def get_json(url, headers=UA, tries=4):
     raise last
 
 
-def month_of(ts, off):
+_TZ, _TZ_WARNED = {}, []
+
+
+def zone_of(meta):
+    """meta.exchangeTimezoneName(America/New_York·Asia/Seoul) → ZoneInfo. 못 쓰면 None."""
+    name = (meta or {}).get("exchangeTimezoneName")
+    if name not in _TZ:
+        try:
+            from zoneinfo import ZoneInfo
+            _TZ[name] = ZoneInfo(name) if name else None
+        except Exception:              # zoneinfo·tzdata 없음, 모르는 이름
+            _TZ[name] = None
+    if _TZ[name] is None and not _TZ_WARNED:
+        _TZ_WARNED.append(1)
+        print(f"  ★ 경고: 시간대 '{name}'를 못 써 고정 오프셋(gmtoffset)으로 월을 정한다"
+              " — 서머타임 달의 월봉 라벨이 한 달 밀린다", file=sys.stderr)
+    return _TZ[name]
+
+
+def month_of(ts, meta):
+    """막대·배당 시각 → 거래소 현지 날짜의 'YYYY-MM'.
+
+    ★★ meta.gmtoffset(응답 시점의 고정 오프셋)을 쓰지 말 것 (2026-12-01 발견).
+       야후 월봉 막대는 매월 1일 00:00 뉴욕시간이다. 겨울(-5h)에 받은 gmtoffset 으로
+       서머타임 달 막대(04:00 UTC)를 바꾸면 전날 23시 = 전월이 되어 3~10월 값이 한 달씩 앞 라벨에 들어갔다
+       (AAPL 2024-04 라벨 = 실제 5월 말 종가, 11월 라벨은 비고 3월은 4월 막대에 덮임).
+       그 시각의 실제 현지 시간(서머타임 반영)으로 날짜를 정한다."""
+    tz = zone_of(meta)
+    if tz is not None:
+        return datetime.fromtimestamp(ts, tz).strftime("%Y-%m")
+    off = (meta or {}).get("gmtoffset", 0) or 0
     return datetime.fromtimestamp(ts + off, timezone.utc).strftime("%Y-%m")
 
 
@@ -134,19 +164,19 @@ def yahoo(sym, interval):
 
     month, divd, spl = {}, {}, {}
     for res in parts:
-        off = res.get("meta", {}).get("gmtoffset", 0) or 0
+        meta = res.get("meta") or {}
         ts = res.get("timestamp") or []
         closes = (res.get("indicators", {}).get("quote") or [{}])[0].get("close") or []
         for t, c in zip(ts, closes):
             if c is not None and c > 0:
-                month[month_of(t, off)] = round(c, 6)     # 같은 달 중복 막대는 뒤엣것(최신)
+                month[month_of(t, meta)] = round(c, 6)     # 같은 달 중복 막대는 뒤엣것(최신)
         ev = res.get("events") or {}
         for k, v in (ev.get("dividends") or {}).items():
             if v.get("amount"):
-                m = month_of(int(v.get("date", k)), off)
+                m = month_of(int(v.get("date", k)), meta)
                 divd[(m, int(v.get("date", k)))] = round(v["amount"], 6)
         for k, v in (ev.get("splits") or {}).items():
-            spl[month_of(int(v.get("date", k)), off)] = v.get("splitRatio", "")
+            spl[month_of(int(v.get("date", k)), meta)] = v.get("splitRatio", "")
     div = sorted([m, a] for (m, _), a in divd.items())
     return {"m": sorted(month.items()), "div": div, "split": sorted(map(list, spl.items()))}
 
