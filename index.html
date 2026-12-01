@@ -1115,6 +1115,7 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
   </div>
 </div>
 
+<div id="tabs-anchor" aria-hidden="true"></div>
 <nav class="tabs" id="tabs" role="tablist">
   <button class="tab on" type="button" data-tab="hold" role="tab"><span class="tab-n">1</span>보유 종목</button>
   <button class="tab" type="button" data-tab="shot" role="tab" data-member-click="불러오기"><span class="tab-n">2</span>불러오기</button>
@@ -7437,8 +7438,15 @@ document.getElementById('tabs').addEventListener('click',e=>{
   const b=e.target.closest('[data-tab]');
   if(!b) return;
   showTab(b.dataset.tab);
-  window.scrollTo({top:0,behavior:'smooth'});
+  keepTabsInPlace();
 });
+/* 탭을 바꿔도 보던 자리를 지킨다. 탭 메뉴보다 위를 보고 있으면 그대로 두고,
+   아래로 내려 본 상태면 탭 메뉴가 화면 위에 붙은 채 새 탭이 메뉴 바로 아래부터 보이게 한다. */
+function keepTabsInPlace(){
+  const a=document.getElementById('tabs-anchor'); if(!a) return;
+  const top=a.getBoundingClientRect().top+window.scrollY;
+  if(window.scrollY>top) window.scrollTo({top,behavior:'auto'});
+}
 
 /* ---------- 시작 ---------- */
 load();
