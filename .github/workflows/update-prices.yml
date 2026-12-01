@@ -45,6 +45,11 @@ jobs:
       - name: 주요 지수 + 환율
         run: python scripts/build_indices.py
 
+      # CNN 공포·탐욕 지수. 참고용이라 실패해도 시세 갱신은 막지 않는다(기존 CSV 유지).
+      - name: CNN 공포·탐욕 지수
+        continue-on-error: true
+        run: python scripts/build_fear_greed.py
+
       - name: 지수 일별 이력 (상황판 차트)
         run: python scripts/build_index_history.py
 
