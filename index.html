@@ -1760,7 +1760,7 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <footer>
   ※ 시세는 약 15분 지연될 수 있고 장 마감 후에는 종가입니다. 실시간 체결가와 다릅니다.<br>
   ※ 환율: 보유 평가는 하나은행 고시 매매기준율(네이버), 받은 배당은 지급일의 서울외국환중개 매매기준율로 환산합니다. 실제 환전 환율과 다릅니다.<br>
-  ※ 배당 세후 금액은 받을 때 떼는 원천징수(국내 종목은 일반계좌만 <span data-rule="FIN_INCOME.withholdingWithLocal*100">15.4</span>%, 미국 종목은 계좌와 관계없이 현지 <span data-rule="FIN_INCOME.usWithholding*100">15</span>%)만 반영했습니다. 매매수수료·종합과세 세액·연금계좌 해외 간접투자분 외국납부세액공제(2026년 7월 이후 인출분부터)는 넣지 않았고, 환차손익은 매입환율을 넣은 미국 종목만 반영했습니다. 세액은 참고용 단순 계산이며 특정 종목의 매수·매도를 권유하지 않습니다.<br>
+  ※ 배당 세후 금액은 받을 때 떼는 원천징수(국내 종목은 일반계좌만 <span data-rule="FIN_INCOME.withholdingWithLocal*100">15.4</span>% — 해외투자 ETF는 최대치, 미국 종목은 계좌와 관계없이 현지 <span data-rule="FIN_INCOME.usWithholding*100">15</span>%)만 반영했습니다. 매매수수료·종합과세 세액·연금계좌 해외 간접투자분 외국납부세액공제(2026년 7월 이후 인출분부터)는 넣지 않았고, 환차손익은 매입환율을 넣은 미국 종목만 반영했습니다. 세액은 참고용 단순 계산이며 특정 종목의 매수·매도를 권유하지 않습니다.<br>
   ※ 입력한 보유 내역과 이미지는 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.
 </footer>
 
@@ -3805,8 +3805,12 @@ function drawDonut(id,prev,data,setter,colorOf,subOf){
 
 /* ---------- 배당 ----------
    배당을 받는 그 시점에 실제로 떼이는 세금만 센다.
-     일반계좌  15.4% 원천징수 (과세 대상 = 과세표준액. 국내상장 해외 ETF 는
-               분배금 전액이 아니라 과표증분까지만 과세된다)
+     일반계좌  15.4% 원천징수 (과세 대상 = 과세표준액. 국내상장 ETF 는
+               분배금 전액이 아니라 과세표준액만 과세된다)
+               ★ 국내상장 해외투자 ETF 는 2025-01-01 지급분부터 펀드가 낸 외국납부세액을
+               투자자 원천징수에서 뺀다(소득세법 제129조⑤⑥⑦. 공제 한도 = 과표×14%,
+               0원까지만 줄고 환급 없음, 남는 몫은 10년 이월). 종목별 외국납부세액은 공개 자료가
+               없어 15.4% 를 '최대치' 로 두고 화면에서 그렇게 밝힌다(isFtcEtf).
      연금계좌  과세이연 → 지급 시점 원천징수 없음. 인출할 때 연금소득세를 낸다
      ISA      만기 정산 → 지급 시점 원천징수 없음
    금융소득종합과세(연 2,000만원)도 일반계좌 몫만 센다. 연금·ISA 는 대상이 아니다. */
@@ -3828,9 +3832,17 @@ function fxOn(d){
   return FX;
 }
 const DIV_WHT=TR.FIN_INCOME.withholdingWithLocal;      // 국내 배당 원천징수 (소득세 14% + 지방소득세 1.4%)
-/* 미국 배당은 현지에서 15% 원천징수되고 그것으로 국내 납세의무가 종결된다.
-   국내 세율(14%)보다 높아 추가 징수가 없고, 지방소득세도 붙지 않는다. */
+/* 미국 배당은 현지에서 15% 원천징수된다. 국내 증권사 일반계좌에서 받고 금융소득이
+   연 2,000만원 이하면 그것으로 끝난다(국내 세율 14% 보다 높아 추가 징수·지방소득세 없음).
+   2,000만원을 넘으면 종합과세로 합산하고 현지세액은 외국납부세액공제로 반영한다. */
 const US_DIV_WHT=TR.FIN_INCOME.usWithholding;
+/* 국내상장 해외투자 ETF 인가 — 외국납부세액 차감 대상 표시용.
+   기준: ETF 마스터의 시장 구분(etf_prices.csv '시장')이 '해외' 또는 '국내&해외'.
+   국내 개별주식·국내 ETF 는 아니다(그대로 15.4%). */
+function isFtcEtf(code){
+  const m=KR[String(code||'').toUpperCase()];
+  return !!m&&m.assetClass!=='국내 주식'&&/해외/.test(m.mkt||'');
+}
 function acctTaxKind(a){
   if(/IRP|DC형|DC\b|퇴직|연금/i.test(a)) return '연금';
   if(/ISA/i.test(a)) return 'ISA';
@@ -3841,8 +3853,8 @@ function divRows(valid){
   valid.forEach(r=>{
     if(r.isUS){
       /* 미국 배당은 세금 구조가 국내와 다르다.
-         · 현지에서 15% 원천징수되고 그것으로 국내 납세의무가 끝난다
-           (국내 14% 보다 높아 추가 징수가 없다). 그래서 세율이 15.4% 가 아니다.
+         · 현지에서 15% 원천징수된다. 국내 증권사 일반계좌·금융소득 연 2,000만원 이하면
+           그것으로 끝난다(국내 14% 보다 높아 추가 징수가 없다). 그래서 세율이 15.4% 가 아니다.
          · 국내 ETF 의 '과세표준액' 같은 개념이 없다. 분배금 전액이 배당소득이다.
          · 다만 금융소득종합과세 2,000만원 한도에는 그대로 합산된다.
          · 연금계좌·ISA 는 미국 종목을 직접 담을 수 없다. 사용자가 임의로 넣었더라도
@@ -3878,11 +3890,14 @@ function divRows(valid){
       taxBase: stock?real:(known?d.tax*r.qty:0),   // 확인된 과세표준액
       taxUnknown: known?0:real,                    // 미확인분 (최대 이만큼 더 잡힐 수 있다)
       // 고배당 분리과세 대상은 개별주에만 붙는다. ETF 는 법에서 제외돼 있다.
-      hiDiv: stock&&!!HIDIV[d.code]});
+      hiDiv: stock&&!!HIDIV[d.code],
+      // 해외투자 ETF — 실제 원천징수는 외국납부세액만큼 적다(표시용 플래그, 계산은 최대치)
+      fwt: !stock&&isFtcEtf(r.code)});
   });
   return {list:out,usSkip,noData};
 }
-/* 한 종목의 원천징수액. 국내 15.4%, 미국 현지 15%. 연금·ISA 는 지급 시점 징수 없음. */
+/* 한 종목의 원천징수액. 국내 15.4%, 미국 현지 15%. 연금·ISA 는 지급 시점 징수 없음.
+   해외투자 ETF(x.fwt)도 15.4% 그대로 — 간접투자외국법인세액 조정액(세후기준가 반영, 시행령) 차감 전 '최대치' 다(세후는 보수적으로). */
 function divWht(x){
   if(x.kind==='미국') return x.real*US_DIV_WHT;
   return x.kind==='일반' ? (x.taxBase+x.taxUnknown)*DIV_WHT : 0;
@@ -3898,6 +3913,8 @@ function renderDividends(valid){
   // 세후는 보수적으로 — 미확인 과표도 전액과세로 보고 세금을 최대로 잡는다
   const wht=list.reduce((s,x)=>s+divWht(x),0);
   const post=pre-wht;
+  // 그중 해외투자 ETF 몫 — 실제로는 외국납부세액만큼 덜 뗀다(0원까지)
+  const whtF=list.reduce((s,x)=>s+(x.fwt?divWht(x):0),0);
   // 배당률은 시세 있는 종목, YOC 는 평단을 아는 종목끼리만 나눈다(분자·분모 대상 일치)
   const lp=list.filter(x=>x.r.hasPrice), lk=list.filter(x=>x.r.hasAvg);
   const val=lp.reduce((s,x)=>s+x.r.val,0), preP=lp.reduce((s,x)=>s+x.real,0);
@@ -3910,7 +3927,8 @@ function renderDividends(valid){
          ${hasUS&&Math.abs(paidSum-pre)>=1?`<span style="display:block">지난 1년 실제 받은 금액 ${won(paidSum)}</span>`:''}</div></div>
      <div class="stat-card"><div class="stat-label">예상 연 배당금 (세후)</div>
        <div class="stat-value">${won(post)}</div>
-       <div class="stat-sub">${wht>0?'원천징수 '+won(wht)+' 차감':'지급 시점 원천징수 없음'}</div></div>
+       <div class="stat-sub">${wht>0?'원천징수 '+won(wht)+' 차감':'지급 시점 원천징수 없음'}
+         ${whtF>=1?`<span style="display:block" title="2025년부터 해외투자 ETF 분배금은 펀드가 외국에 낸 세금이 있으면 그 조정액을 원천징수에서 뺍니다(0원까지, 환급 없음). 종목별 외국 세금은 공개 자료가 없어 15.4%로 계산했습니다.">해외투자 ETF 몫 ${won(whtF)}은 최대치(외국 세금 공제 전)</span>`:''}</div></div>
      <div class="stat-card"><div class="stat-label">월평균 (세후)</div>
        <div class="stat-value">${won(post/12)}</div>
        <div class="stat-sub">12개월 단순 분할</div></div>
@@ -3998,6 +4016,7 @@ function renderDivCal(list){
   const stOf=i=>(i+1)===nowM?'now':((est[i]||(i+1)>nowM)?'ahead':'');
   const showNet=!!state.divNet;            // 토글이 꺼져 있으면 세전만 보여 준다
   const anyTax=showNet&&w.some(v=>v>0);
+  const anyF=anyTax&&list.some(x=>x.fwt&&divWht(x)>0);   // 해외투자 ETF 몫은 최대치
   box.innerHTML='<div class="cal">'+m.map((v,i)=>{
     const st=stOf(i), h=max>0?Math.max(7,v/max*130):7;
     const tax=v>0?Math.min(w[i]/v,1)*h:0;      // 위에서 잘라 내는 세금 몫
@@ -4015,18 +4034,19 @@ function renderDivCal(list){
       ${anyTax?'<span><i style="background:rgba(217,84,43,.28)"></i>위 옅은 띠 = 원천징수</span>':''}
     </div>`
    +(unknown>0?`<div class="cal-legend">지급월을 모르는 국내 개별주 <b>${won(unknown)}</b>은 막대에서 빠져 있습니다.</div>`:'')
-   +`<div class="cal-legend">${nowM>1?`${nowM-1}월까지는 <b>실제 받은 금액</b>, `:''}${nowM}월부터는 <b>최근 배당 기준 예상치</b>입니다. 지금 보유수량 기준${anyTax?' · 옅은 띠 = 원천징수(연금저축·IRP·ISA는 없음)':''}.</div>`;
+   +`<div class="cal-legend">${nowM>1?`${nowM-1}월까지는 <b>실제 받은 금액</b>, `:''}${nowM}월부터는 <b>최근 배당 기준 예상치</b>입니다. 지금 보유수량 기준${anyTax?` · 옅은 띠 = 원천징수(연금저축·IRP·ISA는 없음${anyF?', 해외투자 ETF는 최대치':''})`:''}.</div>`;
 }
 function renderDivAcct(list,usSkip,noData){
-  /* 한 계좌에 국내(15.4%)와 미국(현지 15%)이 섞일 수 있다.
+  /* 한 계좌에 국내(15.4%, 해외투자 ETF 는 최대치)와 미국(현지 15%)이 섞일 수 있다.
      계좌 단위로 세율을 하나 정할 수 없으므로 종목별 세액을 더해 둔다. */
   const by={};
   list.forEach(x=>{
     const a=x.r.acct;
-    (by[a]=by[a]||{pre:0,base:0,unk:0,wht:0,us:0,preC:0,whtC:0,n:0,nUS:0,
+    (by[a]=by[a]||{pre:0,base:0,unk:0,wht:0,fwt:0,us:0,preC:0,whtC:0,n:0,nUS:0,
                    kind:acctTaxKind(a)})&&0;
     by[a].pre+=x.real; by[a].base+=x.taxBase; by[a].unk+=x.taxUnknown;
     by[a].wht+=divWht(x); by[a].n++;
+    if(x.fwt) by[a].fwt+=divWht(x);
     if(x.isUS){ by[a].us+=x.real; by[a].nUS++;
       by[a].preC+=x.realC||0; by[a].whtC+=(x.realC||0)*US_DIV_WHT; }
   });
@@ -4055,6 +4075,7 @@ function renderDivAcct(list,usSkip,noData){
       <td>${money(b,b.preC,b.pre)}</td><td>${baseCell}</td>
       <td>${w>0
         ?`<span class="down">${onlyUS(b)?two(-b.whtC,-w):'-'+won(w)}</span>`
+          +(b.fwt>=1?`<span class="th-sub" style="display:block">해외투자 ETF 몫 ${won(b.fwt)}은 최대치</span>`:'')
         :'<span class="dv-none">0원</span>'}</td>
       <td>${onlyUS(b)?two(b.preC-b.whtC,b.pre-w):`<b>${won(b.pre-w)}</b>`}</td>
       <td>${money(b,(b.preC-b.whtC)/12,(b.pre-w)/12)}</td></tr>`;
@@ -4070,6 +4091,7 @@ function renderDivAcct(list,usSkip,noData){
       const gb=grp.reduce((t,a)=>t+by[a].base,0);
       const gu=grp.reduce((t,a)=>t+by[a].unk,0);
       const gw=grp.reduce((t,a)=>t+by[a].wht,0);
+      const gf=grp.reduce((t,a)=>t+by[a].fwt,0);
       const gus=grp.reduce((t,a)=>t+by[a].us,0);
       // 묶인 계좌가 전부 해외 전용일 때만 소계도 달러로 낼 수 있다
       const gAllUS=grp.every(a=>onlyUS(by[a]));
@@ -4082,6 +4104,7 @@ function renderDivAcct(list,usSkip,noData){
         <td>${(by[grp[0]].kind==='일반'||gus)?won(gb+gu):'<span class="dv-none">—</span>'}</td>
         <td>${gw>0
           ?`<span class="down">${gAllUS?two(-gwC,-gw):'-'+won(gw)}</span>`
+            +(gf>=1?`<span class="th-sub" style="display:block">해외투자 ETF 몫 ${won(gf)}은 최대치</span>`:'')
           :'<span class="dv-none">0원</span>'}</td>
         <td>${gm(gpC-gwC,gp-gw)}</td><td>${gm((gpC-gwC)/12,(gp-gw)/12)}</td></tr>`;
     }
@@ -4098,7 +4121,8 @@ function renderDivAcct(list,usSkip,noData){
   if(usSkip) miss.push(`미국 <b>${usSkip}종</b>은 배당 기록이 없습니다.`);
   if(noData) miss.push(`국내 <b>${noData}종</b>은 배당·분배금 기록이 없습니다(성장형 ETF 등).`);
   document.getElementById('div-tax-note').innerHTML=
-    `<b>일반계좌</b>만 배당 때 ${trPct(DIV_WHT)}%를 뗍니다(과세 대상은 분배금 전액이 아닌 <b>과세표준액</b>).<br>
+    `<b>일반계좌</b>만 배당 때 ${trPct(DIV_WHT)}%를 뗍니다(과세 대상은 분배금 전액이 아닌 <b>과세표준액</b>).
+     <b>해외투자 ETF</b>는 2025년부터 펀드가 외국에 낸 세금이 있으면 그만큼(조정액) 덜 떼므로(0원까지, 환급 없음) 표의 ${trPct(DIV_WHT)}%는 <b>최대치</b>입니다. 종목별 외국 세금은 공개 자료가 없어 넣지 못했습니다.<br>
      <b>연금저축·IRP</b>는 과세이연(연금 수령 때 연금소득세), <b>ISA</b>는 만기에 순이익 기준으로 정산합니다(일반형 ${trMan(TR.ISA.taxFreeGeneral)}만원·서민형·농어민형 ${trMan(TR.ISA.taxFreePreferential)}만원 비과세, 초과분 ${trPct(TR.ISA.excessRate)}% 분리과세).<br>
      <b>미국 종목</b>은 현지에서 <b>${trPct(US_DIV_WHT)}%</b>를 떼며, <b>국내 증권사 일반계좌</b>에서 금융소득이 ${trMan(TR.FIN_INCOME.threshold)}만원 이하면 그 세금으로 끝납니다(추가 납부·지방소득세 없음). ${trMan(TR.FIN_INCOME.threshold)}만원을 넘으면 종합과세로 합산하고 낸 현지세액은 한도 안에서 외국납부세액공제로 반영합니다.<br>
      미국 배당의 '실지급'은 <b>받은 날 환율</b>${FX_SRC?`(${esc(FX_SRC)})`:''}, 예상 연 배당금·월평균·계좌별 표·종합과세 막대는 <b>오늘 환율</b>로 환산했습니다.
@@ -4110,7 +4134,7 @@ function renderDivAcct(list,usSkip,noData){
    멀쩡한 계좌를 옮기거나 파는 결정을 하게 되기 때문이다. */
 function renderDivGauge(list){
   const LIMIT=TR.FIN_INCOME.threshold;
-  /* 미국 배당은 현지 15% 로 원천징수가 끝나지만 금융소득종합과세 한도에는 그대로 들어간다.
+  /* 미국 배당은 현지 15% 로 원천징수가 끝나지만(국내 증권사·연 2,000만원 이하일 때) 금융소득종합과세 한도에는 그대로 들어간다.
      연금·ISA 만 빠진다. 한도는 사람 단위라 명의자 구분을 켜면 명의별로 막대를 따로 그린다. */
   const genAll=list.filter(x=>x.kind==='일반'||x.kind==='미국');
   const owners=ownersUsed();
