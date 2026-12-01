@@ -186,8 +186,25 @@ input::placeholder{color:#BFB6A6;font-weight:500}
 /* 종목칸은 코드만 들어가면 되니 좁게 잡고, 남는 폭은 금액·손익 쪽에 몰아준다.
    눈이 가야 하는 곳은 종목명이 아니라 숫자다. */
 .holding-head,.holding-row{display:grid;
-  grid-template-columns:126px minmax(190px,1fr) 78px 116px 126px 196px 32px;
+  grid-template-columns:minmax(190px,1fr) 78px 116px 126px 196px 72px;
   gap:8px;align-items:center}
+/* 고치는 줄: 계좌·종목·수량·평단·버튼 */
+.holding-row.edit{grid-template-columns:130px minmax(180px,1fr) 90px 130px auto;align-items:start;
+  padding:12px;background:var(--bg-alt);border-radius:12px;border:1.5px solid var(--accent)}
+.edit-btns{display:flex;gap:6px}
+.edit-btns .btn{padding:9px 14px;font-size:13px;white-space:nowrap}
+/* 보기 줄 */
+.hr-name{font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hr-name .us-tag{display:inline-block;font-size:9px;font-weight:900;padding:0 4px;border-radius:4px;
+  background:#DCE4EE;color:var(--blue);margin:0 4px 0 2px;vertical-align:1px}
+.hr-code{font-size:11px;font-weight:700;color:var(--ink-mute);margin-top:2px}
+.hr-qty,.hr-avg{text-align:center;font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.hr-avg .rb-sub{display:block;font-size:10.5px;font-weight:600;color:var(--ink-mute);margin-top:2px}
+.hr-act{display:flex;gap:6px}
+.hr-act button{flex:1;padding:8px 0}
+.row-edit{background:transparent;border:1.5px solid var(--border);border-radius:9px;
+  cursor:pointer;color:var(--ink-mute);font-size:13px;line-height:1.2;transition:all .15s ease}
+.row-edit:hover{border-color:var(--accent);color:var(--accent)}
 /* 위 버튼줄과 붙어 보이던 문제 → 위 여백을 크게 주고 옅은 바탕으로 헤더임을 분리한다.
    ★ 계좌가 많으면 스크롤 시 헤더가 사라져 어느 열인지 알 수 없다 → sticky 로 따라오게 한다.
    탭바(.tabs)가 이미 top:0 에 고정돼 있으므로 그 높이만큼 내려 붙인다.
@@ -748,7 +765,8 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 /* 태블릿 폭에서는 칸을 더 조여야 한 줄이 안 넘친다 */
 @media (max-width:960px) and (min-width:769px){
   .holding-head,.holding-row{
-    grid-template-columns:96px minmax(110px,1fr) 56px 88px 92px 144px 26px;gap:6px}
+    grid-template-columns:minmax(110px,1fr) 56px 88px 92px 144px 60px;gap:6px}
+  .holding-row.edit{grid-template-columns:96px minmax(110px,1fr) 70px 100px auto}
   .holding-head span{font-size:13px}
   .holding-row input,.holding-row select{padding:9px 8px;font-size:13px}
   .cur-wrap input{padding-left:20px}
@@ -794,6 +812,13 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
   .holding-row .row-calc .rc-val{font-size:17px}
   .holding-row .row-calc .rc-pl{white-space:normal}
   .holding-row>div:last-child{grid-column:1/-1}
+  .holding-row.ro>div:nth-child(2){grid-column:auto}
+  .holding-row.ro .hr-qty,.holding-row.ro .hr-avg{text-align:left}
+  .holding-row.ro .hr-avg{text-align:right}
+  .holding-row.ro .hr-qty::before,.holding-row.ro .hr-avg::before{content:attr(data-l);display:block;
+    font-size:9.5px;font-weight:800;letter-spacing:.3px;color:var(--ink-mute);margin-bottom:4px}
+  .holding-row.edit{grid-template-columns:1fr 1fr}
+  .holding-row.edit .edit-btns .btn{flex:1;justify-content:center}
   .cash-grid{grid-template-columns:1fr}
   .acct-grid{grid-template-columns:1fr}
   .acct-filter{gap:6px}
@@ -997,29 +1022,32 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 .rb-g .t i.under{background:#7FA3C4} .rb-g .t i.over{background:#D98B7E}
 .rb-g .t b{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#3A2F26;border-radius:1px}
 .vz-legend b.tick{display:inline-block;width:2px;height:12px;background:#3A2F26;vertical-align:middle;margin-right:6px}
-.vix-strip{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:-14px 2px 24px;font-size:12px;color:var(--ink-mute);font-weight:600}
-.vix-strip .lb{color:#3A2F26;font-weight:800}
-.vix-strip .bar{position:relative;display:flex;flex:1 1 220px;max-width:420px;height:16px;border-radius:8px;overflow:visible}
-.vix-strip .bar span{display:flex;align-items:center;justify-content:center;font-size:10px;color:#6B6156}
-.vix-strip .bar span:nth-child(1){background:#DCE4EE;border-radius:8px 0 0 8px}
-.vix-strip .bar span:nth-child(2){background:#EFE7DA}
-.vix-strip .bar span:nth-child(3){background:#F4D5C4;border-radius:0 8px 8px 0}
-.vix-strip .bar i{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;background:#3A2F26;border-radius:2px}
-.vix-strip .nt{font-size:11px}
-/* CNN 공포·탐욕 띠 — VIX 띠 바로 아래에 같은 모양으로 붙는다 */
-.vix-strip:not([hidden]) + .vix-strip.fg{margin-top:-16px}
-.vix-strip.fg .bar span:nth-child(1){background:#EBC3B2;border-radius:8px 0 0 8px}
-.vix-strip.fg .bar span:nth-child(2){background:#F4D5C4;border-radius:0}
-.vix-strip.fg .bar span:nth-child(3){background:#EFE7DA;border-radius:0}
-.vix-strip.fg .bar span:nth-child(4){background:#DCE7D3;border-radius:0}
-.vix-strip.fg .bar span:nth-child(5){background:#C5D8BA;border-radius:0 8px 8px 0}
+/* 시장 심리 카드(VIX · CNN 공포·탐욕) — 이름·수치·구간 | 구간 막대 | 1개월 추이 */
+.mg{background:#FBF8F3;border:1px solid var(--border);border-radius:14px;padding:10px 18px 8px;margin:-14px 0 24px}
+.mg-row{display:grid;grid-template-columns:200px 1fr 96px;align-items:center;gap:16px;padding:7px 0}
+.mg-row+.mg-row{border-top:1px dashed var(--border)}
+.mg[hidden],.mg-row[hidden]{display:none}
+.mg-lb{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+.mg-lb .nm{font-size:12px;font-weight:700;color:var(--ink-mute)}
+.mg-lb .v{font-size:18px;font-weight:800;color:#3A2F26;letter-spacing:-.3px}
+.mg-lb .bd{font-size:13px;font-weight:800;color:#C0392B}
+.mg-bar{position:relative;display:flex;height:14px;border-radius:7px}
+.mg-bar span{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#7A6E62;overflow:hidden;white-space:nowrap}
+.mg-bar span:first-child{border-radius:7px 0 0 7px} .mg-bar span:last-child{border-radius:0 7px 7px 0}
+.mg-bar span.on{color:#C0392B;font-weight:800}
+.mg-bar i{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:#3A2F26;border-radius:2px}
+.mg-sp{text-align:right;font-size:10px;color:var(--ink-mute);font-weight:600;line-height:1}
+.mg-sp svg{display:block;width:96px;height:26px;margin-top:3px}
+.mg-note{font-size:10.5px;color:var(--ink-mute);font-weight:600;text-align:right;padding-top:4px}
 @media (max-width:768px){
-  .vix-strip:not([hidden]) + .vix-strip.fg{margin-top:-10px}
+  .mg{margin:-8px 0 18px;padding:8px 14px 6px}
+  .mg-row{grid-template-columns:1fr 84px;gap:6px 12px}
+  .mg-bar{grid-column:1 / -1;grid-row:2}
+  .mg-sp svg{width:84px}
+  .mg-note{text-align:left}
   .vz-hero{flex-direction:column;align-items:flex-start;padding:14px 16px}
   .vz-hero .hv{font-size:16px}
   .vz-hero .hs{text-align:left}
-  .vix-strip{margin:-8px 2px 18px}
-  .vix-strip .bar{flex-basis:100%;max-width:none}
   .vz-rank{grid-template-columns:1fr}
   .vz-tm{height:340px}
   .vz-wrow{grid-template-columns:minmax(70px,120px) 1fr 54px}
@@ -1059,13 +1087,15 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
   <div class="board-skel">지수를 불러오는 중…</div>
 </div>
 <div class="board-note" id="board-note"></div>
-<div class="vix-strip" id="vix-strip" hidden></div>
-<div class="vix-strip fg" id="fg-strip" hidden></div>
+<div class="mg" id="mg" hidden>
+  <div class="mg-row" id="vix-strip" hidden></div>
+  <div class="mg-row" id="fg-strip" hidden></div>
+  <div class="mg-note">참고용 구간 표시 · 매매 신호 아님</div>
+</div>
 
 <div class="savebar">
   <div class="savebar-text">
-    입력 내용은 이 브라우저에 자동 저장됩니다. 브라우저 데이터를 지우면 사라지니,
-    파일로 내려받아 두면 다른 기기에서도 그대로 불러올 수 있습니다.
+    입력 내용은 이 브라우저에만 자동 저장됩니다. 다른 기기에서 쓰려면 파일로 저장하세요.
   </div>
   <div class="savebar-btns">
     <button class="btn" id="btn-export" data-member-click="파일 저장·불러오기·엑셀">💾 파일로 저장</button>
@@ -1103,11 +1133,8 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">보유 종목 입력</span></div>
   <div class="card-desc">
-    종목명이나 티커를 입력하면 목록에서 고를 수 있습니다.
-    국내 ETF <b id="kr-count">—</b>종목, 국내 주식 <b id="stk-count">—</b>종목,
-    미국 주식·ETF <b id="us-count">—</b>종목을 지원합니다.<br>
-    미국 종목은 <b>평균매입가를 달러로</b> 입력하세요. 금액도 달러가 기본이고 원화를 괄호로 병기합니다.<br>
-    입력한 내용은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.
+    종목명이나 티커로 찾아 담습니다. 국내 ETF <b id="kr-count">—</b>·국내 주식 <b id="stk-count">—</b>·미국 주식·ETF <b id="us-count">—</b>종목 지원.
+    미국 종목은 <b>평균매입가를 달러로</b> 입력하세요.
   </div>
 
   <div class="btn-row" style="margin-top:0">
@@ -1121,7 +1148,7 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
   <div id="buy-panel" class="buy-panel" hidden>
     <div class="buy-head">
       <span class="buy-title">추가매수</span>
-      <span class="buy-hint">고른 계좌로 들어갑니다. 이미 가진 종목이면 수량과 평균단가를 합쳐 계산합니다.</span>
+      <span class="buy-hint">이미 가진 종목이면 수량·평균단가를 합쳐 계산합니다.</span>
       <button class="buy-x" id="buy-close" aria-label="닫기">×</button>
     </div>
     <div class="buy-step">
@@ -1153,7 +1180,7 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
   </div>
 
   <div class="holding-head">
-    <span>계좌</span><span>종목</span><span>보유수량</span><span>평균매입가</span>
+    <span>종목</span><span>보유수량</span><span>평균매입가</span>
     <span>매입금액</span><span>평가금액 / 손익</span><span></span>
   </div>
   <div id="holdings"></div>
@@ -1167,8 +1194,7 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
     </div>
     <div class="acct-chips" id="acct-chips"></div>
     <div class="acct-hint">
-      계좌를 클릭하면 이름을 바꿀 수 있고, × 를 누르면 지웁니다.
-      이름에 <b>IRP</b>가 들어가면 위험자산 <span data-rule="PENSION_SAVINGS.irpRiskAssetLimit*100">70</span>% 한도를, <b>연금·ISA</b>가 들어가면 절세계좌로 계산합니다.
+      계좌 칩을 누르면 이름을 바꾸거나(비우면 삭제) ×로 지울 수 있고, 지우면 그 계좌의 종목·예수금도 함께 지워집니다. 이름에 <b>IRP</b>가 들어가면 위험자산 <span data-rule="PENSION_SAVINGS.irpRiskAssetLimit*100">70</span>% 한도를, <b>연금·ISA</b>가 들어가면 절세계좌로 계산합니다.
     </div>
   </div>
 </div>
@@ -1177,19 +1203,18 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">계좌 정보 · 예수금</span></div>
   <div class="card-desc">
-    계좌마다 어느 증권사인지, 계좌번호 뒷자리가 무엇인지 적어두면 나중에 헷갈리지 않습니다.
-    예수금은 계좌에 남아 있는 현금(원화)이며 자산 비중과 IRP 안전자산 계산에 반영됩니다.
+    계좌별 증권사·계좌번호 뒷자리와 예수금(남은 현금, 원화)을 적습니다. 예수금은 자산 비중·IRP 안전자산 계산에 반영됩니다.
   </div>
   <div class="own-box">
     <label class="merge-toggle">
       <span class="merge-label">명의자 구분 <span class="beta">시험 기능</span>
-        <span class="merge-sub">부부 계좌를 함께 관리할 때 · 양도차익 <span data-rule="OVERSEAS_STOCK.basicDeduction/1e4">250</span>만원 공제와 금융소득 <span data-rule="FIN_INCOME.threshold/1e4">2,000</span>만원 한도를 사람별로 나눠 봅니다</span></span>
+        <span class="merge-sub">부부 계좌 관리용 · 양도차익 <span data-rule="OVERSEAS_STOCK.basicDeduction/1e4">250</span>만원 공제와 금융소득 <span data-rule="FIN_INCOME.threshold/1e4">2,000</span>만원 한도를 사람별로 나눕니다</span></span>
       <span class="toggle-switch"><input type="checkbox" id="chk-owner" data-member-click="명의 2인"><span class="toggle-slider"></span></span>
     </label>
     <div class="own-names" id="own-names" hidden>
       <label>첫째 명의 <input type="text" id="own-n0" maxlength="8" placeholder="본인"></label>
       <label>둘째 명의 <input type="text" id="own-n1" maxlength="8" placeholder="배우자"></label>
-      <span class="own-hint">각 계좌 카드에서 누구 명의인지 고르세요. 처음에는 모두 첫째 명의입니다.</span>
+      <span class="own-hint">계좌 카드에서 명의를 고르세요(처음엔 모두 첫째 명의).</span>
     </div>
   </div>
   <div class="acct-grid" id="cash-grid"></div>
@@ -1201,10 +1226,8 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">엑셀로 한 번에 넣기</span></div>
   <div class="card-desc">
-    빈 양식을 받아 채운 뒤 올리면 계좌·보유 종목·과거 자산 추이·양도차익 기록을 한 번에 넣을 수 있습니다.
-    구글 시트로 관리해 오셨다면 시트 내용을 이 양식에 붙여 넣고 올리시면 됩니다.<br>
-    이미 입력한 데이터가 있으면 올리기 전에 <b>무엇이 추가·변경되는지 먼저 보여 드리고</b>, 확인을 눌러야 반영됩니다.
-    반영하기 직전에는 지금 데이터를 백업 파일로 자동 저장합니다.
+    빈 양식을 채워 올리면 계좌·보유 종목·자산 추이·양도차익 기록이 한 번에 들어갑니다.
+    기존 데이터가 있으면 <b>추가·변경 내용을 먼저 보여 드리고</b>, 확인 후 반영합니다(반영 직전 자동 백업).
   </div>
   <div class="xl-steps">
     <button class="xl-b" id="xl-blank" type="button"><span class="xl-n">①</span><span><b>빈 양식 받기</b><small>예시 행이 들어 있는 입력용 엑셀</small></span></button>
@@ -1213,10 +1236,9 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
     <input type="file" id="file-xl" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
   </div>
   <div class="xl-tips">
-    · 종목은 <b>종목코드(국내 6자리)나 티커(미국)</b>로 적는 게 가장 정확합니다. 종목명만 적으면 이름이 정확히 같은 종목만 찾습니다.<br>
-    · 엑셀이 <b>069500을 69500으로</b> 바꿔도 6자리로 되살려 읽습니다. 그래도 종목코드 칸은 텍스트 서식으로 두는 편이 안전합니다.<br>
-    · 미국 종목의 평균매입가는 <b>달러</b>로, 매입환율은 증권사 잔고의 평균 매입환율(원)을 적습니다(선택).<br>
-    · <b>(예시)</b>로 시작하는 행은 읽지 않습니다. 지우지 않아도 됩니다.
+    · 종목은 <b>종목코드(국내 6자리)나 티커(미국)</b>로 적는 게 정확합니다.<br>
+    · 미국 종목의 평균매입가는 <b>달러</b>로 적습니다(매입환율은 선택).<br>
+    · <b>(예시)</b>로 시작하는 행은 읽지 않습니다.
   </div>
   <div class="xl-msg" id="xl-msg"></div>
 </div>
@@ -1224,22 +1246,15 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">캡처로 불러오기 (선택)</span></div>
   <div class="card-desc">
-    증권사 앱 잔고 화면을 캡처해 올리면 종목과 수량을 자동으로 읽어옵니다.
-    <b>캡처를 여러 장 한 번에 올릴 수 있고</b>, 캡처마다 계좌가 자동으로 나뉩니다. 같은 종류 계좌가 겹치면 일반계좌2·연금저축2 처럼 번호를 붙여 만들어 드립니다.<br>
-    표가 옆으로 잘려 <b>수량과 매입가가 한 화면에 안 나오면</b> 좌우로 나눠 두 장을 올리세요. 같은 계좌·같은 종목이면 빈칸끼리 채워 한 건으로 합칩니다.
-    읽은 결과는 바로 반영하지 않고 <b>검수 화면에서 확인한 뒤</b> 추가합니다.<br>캡처에 <span class="need">보유수량</span>·<span class="need">매입단가</span> 열이 함께 나오게 찍으시면 수량과 단가까지 자동으로 채워집니다.<br>
-    <b>미국 주식·ETF는 증권사 앱에서 표시 통화를 달러($)로 바꾼 뒤 캡처해 주세요.</b>
-    환산 원화로 캡처하면 매입단가가 잘못 들어갑니다. 이 도구는 미국 종목을 달러 기준으로 통일해 계산합니다.
+    증권사 앱 잔고 화면을 올리면 종목·수량을 읽어 옵니다(여러 장 가능, 계좌 자동 구분). 읽은 결과는 <b>검수 화면에서 확인한 뒤</b> 추가합니다.<br>
+    캡처에 <span class="need">보유수량</span>·<span class="need">매입단가</span> 열이 함께 나와야 수량·단가가 자동으로 채워집니다. <b>미국 주식·ETF는 표시 통화를 달러($)로 바꿔 캡처</b>하세요.
   </div>
 
   <div class="drop" id="drop">
     <div class="drop-t">📷 캡처 이미지를 끌어다 놓거나 클릭해 선택</div>
     <div class="drop-multi">여러 장 한 번에 선택 가능 · 계좌별로 캡처해 함께 넣으세요</div>
     <div class="drop-s">
-      글자가 클수록 정확합니다. 화면을 확대해 캡처하면 인식률이 올라갑니다.<br>
-      <span class="need">보유수량</span>·<span class="need">매입단가</span> 열이 보이도록 좌우로 밀어 캡처하면 훨씬 정확합니다.<br><b>보유 목록만 잘라서</b> 캡처하세요. 관심종목 같은 옆 화면이 같이 들어가면 섞여 읽힙니다.<br>
-      <span class="need">미국 주식·ETF는 반드시 달러 표시로 바꿔서 캡처</span>하세요. 원화로 캡처하면 매입단가가 엉뚱하게 들어갑니다.<br>
-      최초 1회 인식 데이터 약 8MB를 내려받습니다.
+      글자가 크게 보이도록 <b>보유 목록만</b> 캡처하세요 · 최초 1회 인식 데이터 약 8MB를 내려받습니다.
     </div>
     <input type="file" id="file-img" accept="image/*" multiple hidden>
   </div>
@@ -1253,14 +1268,14 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
   <div class="review" id="review">
     <div class="warn-box">
       ⚠️ 문자 인식은 완벽하지 않습니다. <b>종목·수량·매입가를 반드시 눈으로 확인</b>하고 고친 뒤 추가하세요.<br>
-      캡처에 <span class="need">보유수량</span>·<span class="need">매입단가</span> 열이 보이지 않으면 그 칸은 비워 둡니다. 증권사 앱에서 그 두 열이 나오도록 좌우로 밀어 캡처하시면 자동으로 채워집니다.<br><b>행을 누르면</b> 그 종목을 캡처의 어디에서 읽었는지 네모로 표시합니다.
+      보유수량·매입단가 열이 안 보이면 그 칸은 비워 둡니다. <b>행을 누르면</b> 캡처에서 읽은 위치를 표시합니다.
     </div>
     <div class="col-warn" id="col-warn" style="display:none"></div>
     <details class="raw-box" id="raw-box">
       <summary>🔍 인식된 원문 보기 <span class="raw-sub">종목이 빠졌거나 숫자가 이상할 때 여기서 확인하세요</span></summary>
       <div class="raw-act">
         <button class="btn ghost" id="btn-raw-copy" type="button">원문 복사</button>
-        <span class="raw-hint">복사해서 알려주시면 그 증권사 화면을 지원하도록 고칠 수 있습니다.</span>
+        <span class="raw-hint">복사해서 알려주시면 그 증권사 화면을 지원하도록 고칩니다.</span>
       </div>
       <pre id="raw-text"></pre>
     </details>
@@ -1289,9 +1304,8 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <!-- 탭 3 : 전체 현황 -->
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">전체 현황</span></div>
-  <div class="card-desc">모든 계좌를 원화 기준으로 합친 결과입니다.
-    미국 종목은 보유 종목 탭에서 <b>매입환율</b>(증권사 잔고 화면의 평균 매입환율)을 넣으면 원가를 그 환율로 환산해 <b>환차손익까지</b> 반영합니다.
-    넣지 않은 종목은 매입금액과 평가금액을 모두 오늘 환율로 환산하므로, 그 종목의 손익은 달러로 번 만큼만 본 값입니다.
+  <div class="card-desc">모든 계좌를 원화로 합친 결과입니다.
+    미국 종목은 <b>매입환율</b>을 넣으면 환차손익까지 반영하고, 안 넣으면 매입·평가 모두 오늘 환율로 환산해 환차손익 없이 봅니다.
     <span id="s-fxnote"></span></div>
   <div class="vz-hero" id="s-hero"></div>
   <div class="grid-4">
@@ -1317,17 +1331,14 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">데이터 상태</span></div>
-  <div class="card-desc">이 화면의 숫자가 언제 받은 시세·환율로 계산됐는지, 계좌별 합계와 종목별 합계가 맞는지 확인합니다.</div>
+  <div class="card-desc">시세·환율 기준 시각과 계좌별·종목별 합계 일치 여부입니다.</div>
   <div class="vz-st" id="ds-box"></div>
 </div>
 
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">배당까지 넣은 수익률</span></div>
   <div class="card-desc">
-    위 수익률은 증권사 앱과 같은 방식이라 두 가지를 놓칩니다.
-    <b>① 꺼내 쓴 배당</b> — 생활비로 쓴 분배금은 평가금액에서 이미 빠져나가 손익에 안 보입니다. 월배당·커버드콜처럼 분배금이 큰 종목은 주가만 보면 손해 같아도 받은 돈까지 합치면 다를 수 있습니다.
-    <b>② 재투자한 배당·차익</b> — 배당이나 익절한 돈으로 다시 사면 증권사는 그 금액을 원금에 더합니다. 내 통장에서 나간 돈은 그대로인데 분모만 커져 수익률이 낮아 보입니다.<br>
-    계좌별로 지금까지의 누적 금액을 넣으면(모르면 비워 두세요) 세 가지 수익률을 나란히 보여드립니다.
+    꺼내 쓴 배당과 재투자한 배당·차익을 반영한 수익률입니다. 계좌별 누적 금액을 넣으면(모르면 비워 두세요) 세 가지 수익률을 나란히 보여 드립니다.
   </div>
   <div class="table-wrap" id="tr-table"></div>
   <div class="cgt-note" id="tr-note"></div>
@@ -1336,19 +1347,19 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <div class="grid-2" style="margin-bottom:32px">
   <div class="card" style="margin-bottom:0">
     <div class="chart-title">자산군 비중</div>
-    <div class="chart-subtitle">국내 ETF는 KRX 자산군 분류(국내ETF·주식 / ·채권 …), 미국 종목은 주식/ETF로 집계합니다</div>
+    <div class="chart-subtitle">국내 ETF는 KRX 자산군, 미국 종목은 주식/ETF 기준</div>
     <div class="chart-container"><canvas id="chart-asset"></canvas></div>
   </div>
   <div class="card" style="margin-bottom:0">
     <div class="chart-title">계좌별 비중</div>
-    <div class="chart-subtitle">평가금액 기준 · 같은 종류 계좌는 합쳐서 봅니다 (연금저축1·2·3 → 연금저축)</div>
+    <div class="chart-subtitle">평가금액 기준 · 같은 종류 계좌는 합산</div>
     <div class="chart-container"><canvas id="chart-acct"></canvas></div>
   </div>
 </div>
 
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">기간별 내 자산 흐름</span></div>
-  <div class="card-desc">지금 들고 있는 수량을 그대로 과거 시세에 곱해 본 흐름입니다. 실제 매매 기록이 아니라서 중간에 사고판 것은 반영되지 않습니다.</div>
+  <div class="card-desc">지금 보유수량을 과거 시세에 곱한 흐름입니다(중간 매매는 반영 안 됨).</div>
   <div class="vz-ctrl"><div class="seg" id="pf-per"></div></div>
   <div class="grid-4" id="pf-stats" style="margin-bottom:16px"></div>
   <div class="chart-container" id="pf-box"><canvas id="pf-chart"></canvas></div>
@@ -1358,29 +1369,29 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <div class="grid-2" style="margin-bottom:32px">
   <div class="card" style="margin-bottom:0">
     <div class="chart-title">수익률 TOP 5</div>
-    <div class="chart-subtitle">종목별(여러 계좌는 합산) 평가손익률 · 작은 그래프는 최근 1년 시세</div>
+    <div class="chart-subtitle">종목별 평가손익률 · 작은 그래프는 최근 1년 시세</div>
     <div class="vz-rank-list" id="pf-top"></div>
   </div>
   <div class="card" style="margin-bottom:0">
     <div class="chart-title">수익률 WORST 5</div>
-    <div class="chart-subtitle">평단가를 입력한 종목만 순위에 들어갑니다</div>
+    <div class="chart-subtitle">평단가를 입력한 종목만</div>
     <div class="vz-rank-list" id="pf-worst"></div>
   </div>
 </div>
 
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">한눈에 보는 종목 지도</span></div>
-  <div class="card-desc">네모 크기는 평가금액(현금 제외), 색은 수익률입니다. 빨강은 이익, 파랑은 손실이고 진할수록 많이 움직였습니다. 회색은 평단가를 입력하지 않았거나 오늘 등락을 모르는 종목입니다.</div>
+  <div class="card-desc">네모 크기는 평가금액(현금 제외), 색은 수익률입니다(빨강 이익·파랑 손실, 회색은 평단가 미입력 등 값 없음).</div>
   <div class="vz-ctrl"><div class="seg" id="tm-mode"></div></div>
   <div class="vz-tm" id="pf-tm"></div>
   <div class="chart-title" style="margin-top:28px">수익률 순위</div>
-  <div class="chart-subtitle">평단가를 입력한 종목 전체 · 여러 계좌는 합산 · 가운데 선이 0%</div>
+  <div class="chart-subtitle">평단가를 입력한 종목 · 가운데 선이 0%</div>
   <div id="pf-rank"></div>
 </div>
 
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">월별 수익률</span></div>
-  <div class="card-desc">지금 들고 있는 수량을 그대로 과거 월말 시세에 곱해, 한 달 동안 몇 % 움직였는지 칸마다 적었습니다. 실제 매매·입금·분배금은 반영되지 않습니다.</div>
+  <div class="card-desc">지금 보유수량 기준 월별 등락률입니다(실제 매매·분배금은 반영 안 됨).</div>
   <div class="table-wrap"><table class="data-table vz-heat" id="pf-heat"></table></div>
   <div class="vz-note" id="pf-heat-note"></div>
 </div>
@@ -1388,12 +1399,12 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <div class="grid-2" style="margin-bottom:32px">
   <div class="card" style="margin-bottom:0">
     <div class="chart-title">섹터·유형 비중</div>
-    <div class="chart-subtitle">국내 주식은 업종, 국내 ETF는 자산군(투자 지역), 미국은 주식/ETF로 나눕니다</div>
+    <div class="chart-subtitle">국내 주식은 업종, 국내 ETF는 자산군, 미국은 주식/ETF 기준</div>
     <div class="chart-container"><canvas id="chart-sector"></canvas></div>
   </div>
   <div class="card" style="margin-bottom:0">
     <div class="chart-title">상장 지역 · 종목 비중</div>
-    <div class="chart-subtitle">국내 상장 / 미국 상장 / 현금, 아래는 비중 큰 순서 10개</div>
+    <div class="chart-subtitle">국내·미국 상장·현금, 아래는 비중 상위 10개</div>
     <div id="pf-weights"></div>
   </div>
 </div>
@@ -1401,9 +1412,8 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">IRP 위험자산 한도</span></div>
   <div class="card-desc">
-    IRP와 DC형 퇴직연금은 위험자산을 전체의 <span data-rule="PENSION_SAVINGS.irpRiskAssetLimit*100">70</span>%까지만 담을 수 있습니다. 나머지 <span data-rule="(1-PENSION_SAVINGS.irpRiskAssetLimit)*100">30</span>% 이상은 안전자산이어야 합니다.<br>
-    (적격 TDF 등 일부 안전자산 인정 상품은 100%까지 담을 수 있습니다. 아래 계산은 <span data-rule="PENSION_SAVINGS.irpRiskAssetLimit*100">70</span>% 기준입니다.)<br>
-    <b>연금저축은 이 규제를 받지 않습니다.</b> 그래서 아래는 IRP만 계산합니다.
+    IRP·DC형 퇴직연금은 위험자산을 <span data-rule="PENSION_SAVINGS.irpRiskAssetLimit*100">70</span>%까지만 담을 수 있습니다(안전자산 <span data-rule="(1-PENSION_SAVINGS.irpRiskAssetLimit)*100">30</span>% 이상, 적격 TDF 등은 예외).
+    <b>연금저축은 이 규제를 받지 않아</b> IRP만 계산합니다.
   </div>
   <div id="gauge-wrap"></div>
 </div>
@@ -1415,8 +1425,7 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
   </div>
   <h3 class="insight-title" id="insight-title">종목을 입력하면 포트폴리오를 진단해 드립니다</h3>
   <p class="insight-desc" id="insight-desc">
-    계좌가 여러 개로 흩어져 있으면 전체 자산 배분이 어떻게 되어 있는지 감이 잘 안 옵니다.
-    한 화면에 모아 놓고 보면 특정 자산군에 쏠려 있는지, 절세계좌를 제대로 쓰고 있는지가 바로 보입니다.
+    여러 계좌의 자산 배분과 절세계좌 활용을 한 화면에서 점검합니다.
   </p>
   <div class="insight-cta">
     <div class="insight-cta-text">📊 연금계좌 자산배분과 ETF 선택 기준, 더 알고 싶다면?</div>
@@ -1433,8 +1442,7 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">보유 종목 상세</span></div>
   <div class="card-desc">
-    시세는 국내·미국 모두 약 15분 간격으로 갱신됩니다. 미국 시세는 미국 장중(한국시간 밤 10시 30분~새벽 5시경)에도 같은 간격으로 반영됩니다.<br>
-    계좌 이름을 누르면 그 계좌 종목만 볼 수 있습니다. ‘전체 현황’ 탭의 계좌별 표에서 행을 눌러도 같은 계좌만 볼 수 있습니다.
+    시세는 국내·미국 모두 약 15분 간격으로 갱신됩니다. 계좌 이름을 누르면 그 계좌 종목만 봅니다.
   </div>
   <div class="merge-note" id="merge-note"></div>
   <div class="acct-filter" id="acct-filter"></div>
@@ -1461,9 +1469,7 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">배당 · 분배금</span></div>
   <div class="card-desc">
-    최근 1년 실제 지급액을 기준으로 내 보유수량에 곱해 계산합니다. 미래 배당을 약속하는 값이 아닙니다.<br>
-    <b>국내 주식·ETF와 미국 주식·ETF 배당을 모두 집계합니다.</b> 미국 배당은 회차마다 그날의 고시 환율로 원화 환산합니다.
-    최근 1년 동안 배당·분배 이력이 없는 종목은 빠집니다.
+    최근 1년 실제 지급액에 보유수량을 곱한 값입니다(미래 배당을 약속하는 값이 아닙니다). 국내·미국 배당을 모두 집계합니다.
     <span id="div-stamp" class="div-stamp"></span>
   </div>
 
@@ -1488,7 +1494,7 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 
   <div class="div-block">
     <div class="chart-title">계좌별 배당</div>
-    <div class="chart-subtitle">배당을 받는 그 시점에 실제로 떼이는 세금만 반영했습니다 · 미국 종목은 오늘 환율로 환산한 예상액입니다</div>
+    <div class="chart-subtitle">받는 시점에 떼는 세금만 반영 · 미국 종목은 오늘 환율 예상액</div>
     <div class="table-wrap">
       <table class="data-table narrow">
         <thead><tr><th class="tl">계좌</th><th>연 배당금(세전)</th><th>과세 대상</th>
@@ -1517,8 +1523,8 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
         </span>
       </label>
     </div>
-    <div class="chart-subtitle">실지급 = 최근 12개월 합계 · 연환산 = 최근 1회 × 연 지급횟수 (특별배당 추정분이 있으면 그 초과분을 뺀 정기분 합계)<br>
-      한 회차가 평소의 2배를 넘고 작년 같은 시기엔 그렇지 않았으면 <b style="color:#D9542B">특별배당으로 추정</b>합니다 — 정기·특별 구분 자료가 없어 확정은 아닙니다.<br>지급월 띠에서 <b style="color:#3A2F26">진한 칸</b>은 평소보다 2배 넘게 나온 달입니다 — 결산배당이거나 특별배당입니다. 칸에 마우스를 올리면 그달 금액이 보입니다.</div>
+    <div class="chart-subtitle">실지급 = 최근 12개월 합계 · 연환산 = 최근 1회 × 연 지급횟수(특별배당 추정분 제외)<br>
+      평소의 2배를 넘고 작년 같은 시기엔 없던 회차는 <b style="color:#D9542B">특별배당으로 추정</b>합니다(확정 아님). 지급월 띠의 <b style="color:#3A2F26">진한 칸</b>은 평소 2배 넘게 나온 달(결산·특별배당)입니다.</div>
     <div class="table-wrap">
       <table class="data-table">
         <thead><tr>
@@ -1541,10 +1547,8 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">자산 추이</span></div>
   <div class="card-desc">
-    도구를 열 때마다 그날의 원금(매입금액)과 평가금액을 계좌별로 하루 한 번 기록합니다.
-    둘을 겹쳐 그리므로 그 사이 간격이 곧 수익금입니다.
-    자산이 늘어난 게 시장 덕인지 새로 넣은 돈 덕인지는 <b>추가 입금</b> 칸으로 구분할 수 있습니다.<br>
-    <b>기록은 이 브라우저에만 쌓입니다.</b> 다른 기기에서도 이어 보려면 화면 맨 위의 저장 파일을 옮겨 주세요.
+    도구를 열 때마다 원금과 평가금액을 하루 한 번 기록해 겹쳐 그립니다(둘 사이 간격이 수익금).
+    <b>기록은 이 브라우저에만 쌓입니다.</b>
   </div>
   <div class="trend-head">
     <div class="trend-stats" id="trend-stats"></div>
@@ -1556,7 +1560,7 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
     </div>
   </div>
   <div class="past-box" id="past-box" hidden>
-    <div class="past-t">과거 기록 넣기 <span class="past-sub">도구를 쓰기 전 달의 원금·평가금액을 넣으면 첫날부터 흐름이 그려집니다</span></div>
+    <div class="past-t">과거 기록 넣기 <span class="past-sub">도구를 쓰기 전 달의 원금·평가금액을 넣습니다</span></div>
     <div class="past-form">
       <label>기준 월<input type="month" id="past-m"></label>
       <label>계좌<select id="past-a"></select></label>
@@ -1565,10 +1569,8 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
       <button class="btn" id="past-add" type="button">넣기</button>
     </div>
     <div class="past-hint">
-      증권사 앱의 <b>월말 잔고</b>나 월간 거래내역서에서 매입금액(원금)과 평가금액을 옮겨 적으세요. 그 달의 <b>마지막 날</b> 기록으로 들어갑니다.
-      매달이 어려우면 분기마다만 넣어도 됩니다. 빈 달은 앞뒤 기록을 이어 그립니다.
-      계좌별로 넣으면 그날 합계는 계좌 합으로 계산합니다. 여러 달을 한 번에 넣으려면 <b>불러오기 탭의 엑셀 양식</b>이 빠릅니다.<br>
-      손으로 넣은 달의 수익률 흐름은 <b>원금이 늘어난 만큼을 입금으로 보고</b> 추정합니다(그래프의 점선 구간).
+      증권사 앱의 <b>월말 잔고</b>에서 원금·평가금액을 옮겨 적으면 그 달 <b>마지막 날</b> 기록으로 들어갑니다(분기마다만 넣어도 됨). 여러 달은 <b>불러오기 탭의 엑셀 양식</b>이 빠릅니다.<br>
+      손으로 넣은 달의 수익률은 원금 증가분을 입금으로 보고 추정합니다(점선 구간).
     </div>
     <div class="table-wrap" id="past-list"></div>
   </div>
@@ -1580,8 +1582,7 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <div class="card" id="ret-card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">수익률 흐름</span></div>
   <div class="card-desc">
-    위 그래프는 금액이라 돈을 더 넣어도 올라갑니다. 여기서는 <b>새로 넣은 돈·뺀 돈을 걸러 낸 순수 운용 수익률</b>(시간가중 수익률)을
-    코스피·S&amp;P 500과 같은 날 0%에서 출발시켜 비교합니다. 기간 탭을 바꾸면 그 기간 첫날을 다시 0%로 맞춥니다.
+    입출금을 걸러 낸 <b>순수 운용 수익률</b>(시간가중)을 코스피·S&amp;P 500과 같은 날 0%에서 출발시켜 비교합니다.
   </div>
   <div class="ret-head">
     <div class="trend-stats" id="ret-stats"></div>
@@ -1595,8 +1596,7 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <div class="card" id="mdd-card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">최대 낙폭 (MDD)</span></div>
   <div class="card-desc">
-    <b>MDD</b>는 고점에서 저점까지 가장 크게 떨어졌던 비율입니다. 같은 수익률이라도 중간에 얼마나 흔들렸는지를 보여 줍니다.
-    아래는 이 도구에 실제로 쌓인 내 기록으로 계산합니다.
+    <b>MDD</b>는 고점에서 저점까지 가장 크게 떨어졌던 비율입니다. 이 도구에 쌓인 내 기록으로 계산합니다.
   </div>
   <div class="mdd-sub">내 실제 기록 <span class="mdd-tag">기간은 위 '수익률 흐름' 탭과 같음</span></div>
   <div class="trend-stats" id="mdd-stats"></div>
@@ -1620,11 +1620,9 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">해외주식 양도차익 · <span data-rule="OVERSEAS_STOCK.basicDeduction/1e4">250</span>만원 공제</span></div>
   <div class="card-desc">
-    미국 주식·ETF를 <b>직접</b> 사서 팔아 생긴 차익은 1년(1월 1일 ~ 12월 31일, <b>결제일</b> 기준) 동안 이익과 손실을 합친 뒤
-    <b><span data-rule="OVERSEAS_STOCK.basicDeduction/1e4">250</span>만원</b>까지 기본공제하고, 넘는 부분에 <b><span data-rule="OVERSEAS_STOCK.rate*100">22</span>%</b>(양도소득세 <span data-rule="OVERSEAS_STOCK.rateNational*100">20</span>% + 지방소득세 <span data-rule="OVERSEAS_STOCK.rateLocal*100">2</span>%)를 매깁니다. 다음 해 5월에 직접 신고합니다.<br>
-    손실은 <b>같은 해 이익하고만</b> 상계되고 다음 해로 넘어가지 않습니다. 기본공제는 <b>사람 단위</b>이고,
-    국내주식 양도소득(대주주 등 과세 대상)이 있으면 그것과 <b>합쳐서 한 번만</b> 받습니다.<br>
-    국내 상장 해외 ETF(예: TIGER 미국S&amp;P500)는 여기 해당하지 않습니다 — 매매차익이 배당소득(<span data-rule="FIN_INCOME.withholdingWithLocal*100">15.4</span>%)으로 과세됩니다.
+    미국 주식·ETF를 <b>직접</b> 사고판 차익은 연간(<b>결제일</b> 기준) 손익을 합쳐 <b><span data-rule="OVERSEAS_STOCK.basicDeduction/1e4">250</span>만원</b>까지 기본공제하고, 넘는 부분에 <b><span data-rule="OVERSEAS_STOCK.rate*100">22</span>%</b>(양도소득세 <span data-rule="OVERSEAS_STOCK.rateNational*100">20</span>% + 지방소득세 <span data-rule="OVERSEAS_STOCK.rateLocal*100">2</span>%)를 매깁니다. 다음 해 5월에 직접 신고합니다.<br>
+    손실은 <b>같은 해 이익하고만</b> 상계되고 다음 해로 넘어가지 않습니다. 기본공제는 <b>사람 단위</b>이며 국내주식 양도소득(대주주 등)과 <b>합쳐서 한 번만</b> 받습니다.<br>
+    국내 상장 해외 ETF(예: TIGER 미국S&amp;P500)는 해당하지 않고 매매차익이 배당소득(<span data-rule="FIN_INCOME.withholdingWithLocal*100">15.4</span>%)으로 과세됩니다.
   </div>
   <div class="cgt-head">
     <div class="seg" id="cgt-year"></div>
@@ -1635,9 +1633,7 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">실현손익 기록</span></div>
   <div class="card-desc">
-    판 종목의 <b>원화 실현손익</b>을 적어 두세요. 증권사 앱의 <b>'해외주식 양도소득 조회'</b>(또는 양도세 예상·계산) 화면 숫자를 그대로 옮기면 됩니다.
-    그 화면은 사고판 날의 환율로 각각 원화 환산해 계산하므로 <b>환차손익이 이미 들어가 있습니다</b>.
-    달러 손익만 보고 적으면 환율이 오른 해에는 세금을 적게, 내린 해에는 많게 잡게 됩니다.
+    판 종목의 <b>원화 실현손익</b>을 적습니다. 증권사 앱 <b>'해외주식 양도소득 조회'</b> 화면 숫자를 그대로 옮기세요(환차손익이 이미 들어 있습니다).
   </div>
   <div class="cgt-form">
     <label>결제일<input type="date" id="cg-d"></label>
@@ -1655,17 +1651,13 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">올해 세금 없이 더 팔 수 있는 수량</span></div>
   <div class="card-desc">
-    남은 공제 여력을 <b>주당 원화 차익</b>으로 나눠, 지금 시세로 팔았을 때 세금이 붙지 않는 수량을 계산합니다(일반계좌의 미국 종목만).
-    주당 원화 차익 = 현재가 × 오늘 환율 − 평균단가 × <b>매입환율</b>입니다.
-    매입환율을 넣지 않은 종목은 원가도 오늘 환율로 환산해 <b>환차손익이 빠진</b> 값이라 참고만 하세요.<br>
-    여력은 종목끼리 <b>나눠 쓰는</b> 한도입니다. 한 종목을 팔고 나면 다른 종목의 수량도 줄어듭니다.
-    증권사는 보통 <b>이동평균법</b>으로 취득가를 잡으므로(선입선출을 고를 수 있는 곳도 있음) 실제 차익과 다를 수 있습니다.
+    남은 공제 여력으로 지금 시세에 팔아도 세금이 붙지 않는 수량을 계산합니다(일반계좌 미국 종목만). 여력은 종목끼리 <b>나눠 쓰는</b> 한도입니다.
+    매입환율을 넣지 않은 종목은 <b>환차손익이 빠진</b> 값이고, 증권사의 취득가 방식(보통 이동평균법)에 따라 실제와 다를 수 있습니다.
   </div>
   <div id="cgt-plan"></div>
   <div class="cgt-note">
-    ※ 연말 매도는 <b>결제일</b>이 그 해 안에 들어와야 그 해 실적이 됩니다. 미국 주식은 매도 다음 영업일에 결제되고 연말에는 휴장이 끼므로,
-    거래하는 증권사가 11~12월에 올리는 <b>양도세 반영 매도 마감일</b> 공지를 꼭 확인하세요.<br>
-    ※ 2026년 한시 제도인 <b>국내시장 복귀계좌(RIA)</b> 양도소득 공제는 반영하지 않았습니다. 해당되면 실제 세액은 더 줄어듭니다.<br>
+    ※ 연말 매도는 <b>결제일</b>이 그 해 안에 들어와야 그 해 실적입니다. 증권사의 <b>양도세 반영 매도 마감일</b> 공지를 확인하세요.<br>
+    ※ 2026년 한시 <b>국내시장 복귀계좌(RIA)</b> 양도소득 공제는 반영하지 않았습니다(해당되면 세액이 더 줄어듭니다).<br>
     ※ 참고용 계산이며 세무 자문이 아닙니다. 신고 전에는 국세청 안내와 증권사 양도소득 자료로 확인하세요.
   </div>
 </div>
@@ -1675,8 +1667,7 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <!-- 탭 8 : 리밸런싱 -->
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">리밸런싱 계산</span></div>
-  <div class="card-desc">계좌(또는 전체)를 고르고 종목별·자산군별 <b>목표 비중</b>을 넣으면, 지금 평가금액에서 목표에 맞추려면 얼마를 더 사거나 줄여야 하는지 계산합니다.
-    현금(예수금)도 한 칸으로 넣습니다. 합계는 100%가 되어야 합니다. 목표 비중은 이 브라우저와 저장 파일에 함께 저장됩니다.</div>
+  <div class="card-desc"><b>목표 비중</b>(합계 100%, 예수금 포함)을 넣으면 목표에 맞추기 위해 얼마를 더 사거나 줄여야 하는지 계산합니다.</div>
   <div class="vz-ctrl">
     <label>계좌<select id="rb-scope"></select></label>
     <div class="vz-lbl">기준<span class="seg" id="rb-mode"><button class="seg-b on" type="button" data-m="code">종목별</button><button class="seg-b" type="button" data-m="class">자산군별</button></span></div>
@@ -1705,7 +1696,7 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
   </div>
   <div class="card" style="margin-bottom:0">
     <div class="chart-title">목표 비중 적용 후</div>
-    <div class="chart-subtitle">추가 투입금까지 합친 금액을 목표 비중대로 나눈 모습</div>
+    <div class="chart-subtitle">추가 투입금까지 목표 비중대로 나눈 모습</div>
     <div class="chart-container"><canvas id="rb-tgt"></canvas></div>
   </div>
 </div>
@@ -1715,8 +1706,7 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <!-- 탭 9 : 종목비교 -->
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">종목 비교</span></div>
-  <div class="card-desc">보유 종목·관심종목·지수 중 <b>최대 4개</b>를 골라, 같은 날을 <b>100</b>으로 맞춰 가격 흐름을 겹쳐 봅니다.
-    기간 수익률·최대 낙폭·변동성으로 순위를 매깁니다. 레포에 쌓인 시세 이력(data/history)만 씁니다.</div>
+  <div class="card-desc"><b>최대 4개</b>를 골라 같은 날을 <b>100</b>으로 맞춰 가격 흐름을 겹쳐 보고, 수익률·최대 낙폭·변동성으로 순위를 매깁니다.</div>
   <div class="vz-ctrl">
     <div class="vz-lbl">기간<span class="seg" id="cmp-per"></span></div>
   </div>
@@ -1738,7 +1728,7 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 <!-- 탭 10 : 관심종목 -->
 <div class="card">
   <div class="step-label"><div class="step-line"></div><span class="step-text">관심종목 · 52주 고저</span></div>
-  <div class="card-desc">보유 종목과 관심종목을 한 표로 봅니다. 국내는 종목코드, 미국은 티커로 관심종목을 더할 수 있고, 이 브라우저와 저장 파일에 함께 저장됩니다.</div>
+  <div class="card-desc">보유 종목과 관심종목을 한 표로 봅니다. 국내는 종목코드, 미국은 티커로 추가합니다.</div>
   <div class="vz-ctrl">
     <label>관심종목 추가<input id="wl-in" placeholder="예: 069500, QQQ" autocomplete="off"></label>
     <button class="btn ghost" type="button" id="wl-add">추가</button>
@@ -1768,10 +1758,10 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
 </div>
 
 <footer>
-  ※ 시세는 국내·미국 모두 약 15분 간격으로 갱신되어 최대 15분가량 지연될 수 있고, 장 마감 후에는 종가입니다. 실시간 체결가와 다릅니다.<br>
-  ※ 환율: 보유 평가는 하나은행 고시 매매기준율(네이버), 지난 1년 받은 배당은 지급일의 서울외국환중개 매매기준율로 환산합니다. 실제 환전 시 적용 환율과 다릅니다.<br>
-  ※ 배당 세후 금액은 받을 때 떼는 원천징수(국내 종목은 일반계좌만 <span data-rule="FIN_INCOME.withholdingWithLocal*100">15.4</span>%, 미국 종목은 계좌와 관계없이 현지 <span data-rule="FIN_INCOME.usWithholding*100">15</span>%)만 반영했습니다. 매매수수료·종합과세 세액은 넣지 않았고, 환차손익은 매입환율을 넣은 미국 종목만 반영했습니다. 양도차익 탭의 세액은 참고용 단순 계산이며, 특정 종목의 매수·매도를 권유하지 않습니다.<br>
-  ※ 입력한 보유 내역과 업로드한 이미지는 이용자 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.
+  ※ 시세는 약 15분 지연될 수 있고 장 마감 후에는 종가입니다. 실시간 체결가와 다릅니다.<br>
+  ※ 환율: 보유 평가는 하나은행 고시 매매기준율(네이버), 받은 배당은 지급일의 서울외국환중개 매매기준율로 환산합니다. 실제 환전 환율과 다릅니다.<br>
+  ※ 배당 세후 금액은 받을 때 떼는 원천징수(국내 종목은 일반계좌만 <span data-rule="FIN_INCOME.withholdingWithLocal*100">15.4</span>%, 미국 종목은 계좌와 관계없이 현지 <span data-rule="FIN_INCOME.usWithholding*100">15</span>%)만 반영했습니다. 매매수수료·종합과세 세액은 넣지 않았고, 환차손익은 매입환율을 넣은 미국 종목만 반영했습니다. 세액은 참고용 단순 계산이며 특정 종목의 매수·매도를 권유하지 않습니다.<br>
+  ※ 입력한 보유 내역과 이미지는 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.
 </footer>
 
 </div>
@@ -2146,31 +2136,53 @@ function renderBoard(rows){
   fillBoardSpark();
   renderVix();
 }
-/* 지수 카드 아래 VIX 구간 띠 — 참고용 표시일 뿐 매매 신호가 아니다 */
+/* 시장 심리 카드 — 참고용 구간 표시일 뿐 매매 신호가 아니다 */
+function mgShow(){
+  const c=document.getElementById('mg'); if(!c) return;
+  c.hidden=[...c.querySelectorAll('.mg-row')].every(r=>r.hidden);
+}
+/* 한 줄: 이름·수치·구간(빨강) | 구간 막대(현재 구간 빨강) | 1개월 추이 */
+function mgRow(el,o){
+  el.innerHTML=`<div class="mg-lb"><span class="nm">${o.name}</span><span class="v">${o.val}</span><span class="bd">${o.band}</span></div>`
+    +`<div class="mg-bar" role="img" aria-label="${o.name} ${o.val}, ${o.band}" title="${o.tip}">`
+    +o.segs.map((g,i)=>`<span style="width:${g[1]}%;background:${g[2]}"${i===o.on?' class="on"':''}>${g[0]}</span>`).join('')
+    +`<i style="left:${o.x.toFixed(1)}%"></i></div>`
+    +`<div class="mg-sp">${o.sub||'1개월'}<span class="mg-sv"></span></div>`;
+  el.hidden=false; mgShow();
+}
+function mgSpark(el,pts){
+  const s=el&&el.querySelector('.mg-sv'); if(!s||!pts||pts.length<2) return;
+  s.innerHTML=boardSpark(pts,96,26);
+}
 function renderVix(){
   const el=document.getElementById('vix-strip'); if(!el) return;
   const v=BOARD.VIX&&BOARD.VIX.val;
-  if(!(v>0)){ el.hidden=true; el.innerHTML=''; return; }
-  const L=['변동성 낮음','변동성 보통','변동성 높음'][vixBand(v)], x=Math.min(40,v)/40*100;
-  el.innerHTML=`<span class="lb">VIX ${v.toFixed(2)} · ${L}</span>`
-    +`<div class="bar" role="img" aria-label="VIX ${v.toFixed(2)}, ${L} 구간" title="VIX 구간: 15 미만 낮음 · 15~25 보통 · 25 초과 높음">`
-    +`<span style="width:37.5%">15 미만</span><span style="width:25%">15~25</span><span style="width:37.5%">25 초과</span>`
-    +`<i style="left:${x.toFixed(1)}%"></i></div><span class="nt">참고용 구간 표시 · 매매 신호 아님</span>`;
-  el.hidden=false;
+  if(!(v>0)){ el.hidden=true; el.innerHTML=''; mgShow(); return; }
+  const b=vixBand(v);
+  mgRow(el,{name:'VIX',val:v.toFixed(2),band:['변동성 낮음','변동성 보통','변동성 높음'][b],on:b,
+    x:Math.min(40,v)/40*100,tip:'VIX 구간: 15 미만 낮음 · 15~25 보통 · 25 초과 높음',
+    segs:[['15 미만',37.5,'#DCE4EE'],['15~25',25,'#EFE7DA'],['25 초과',37.5,'#F4D5C4']]});
+  loadHist().then(H=>{
+    const pts=((H&&H.VIX)||[]).slice(-22).map(r=>({d:r.d,v:r.v}));
+    if(pts.length&&pts[pts.length-1].d<TODAY_KST) pts.push({d:TODAY_KST,v});
+    mgSpark(el,pts);
+  }).catch(()=>{});
 }
-/* VIX 띠 아래 CNN 공포·탐욕 띠(0~100). 구간은 CNN 기준 25·45·55·75 — 참고용 표시일 뿐 매매 신호가 아니다 */
+/* CNN 공포·탐욕(0~100). 구간은 CNN 기준 25·45·55·75 */
 function renderFearGreed(rows){
   const el=document.getElementById('fg-strip'); if(!el) return;
   const r=(rows||[])[1]||[], v=num(r[1]);
-  if(!(v>=0&&v<=100)||r[1]===''||r[1]==null){ el.hidden=true; el.innerHTML=''; return; }
-  const L=r[2]||['극단적 공포','공포','중립','탐욕','극단적 탐욕'][fgBand(v)];
-  const prev=num(r[3]), d=prev>=0&&r[3]!==''?v-prev:null;
-  const ds=d==null?'':` · 전일 ${prev.toFixed(0)}${Math.abs(d)>=0.5?(d>0?' ▲':' ▼'):''}`;
-  el.innerHTML=`<span class="lb">CNN 공포·탐욕 ${v.toFixed(0)} · ${L}</span>`
-    +`<div class="bar" role="img" aria-label="CNN 공포탐욕지수 ${v.toFixed(0)}, ${L}" title="CNN 구간: 0~25 극단적 공포 · 25~45 공포 · 45~55 중립 · 55~75 탐욕 · 75~100 극단적 탐욕">`
-    +`<span style="width:25%">극공포</span><span style="width:20%">공포</span><span style="width:10%">중립</span><span style="width:20%">탐욕</span><span style="width:25%">극탐욕</span>`
-    +`<i style="left:${v.toFixed(1)}%"></i></div><span class="nt">${ds.replace(' · ','')}${ds?' · ':''}참고용 · 매매 신호 아님</span>`;
-  el.hidden=false;
+  if(r[1]===''||r[1]==null||!(v>=0&&v<=100)){ el.hidden=true; el.innerHTML=''; mgShow(); return; }
+  const b=fgBand(v), prev=num(r[3]);
+  mgRow(el,{name:'CNN 공포·탐욕',val:v.toFixed(0),band:r[2]||['극단적 공포','공포','중립','탐욕','극단적 탐욕'][b],on:b,
+    x:v,tip:'CNN 구간: 0~25 극단적 공포 · 25~45 공포 · 45~55 중립 · 55~75 탐욕 · 75~100 극단적 탐욕',
+    sub:r[3]!==''&&prev>=0?`1개월 · 전일 ${prev.toFixed(0)}`:'1개월',
+    segs:[['극공포',25,'#EBC3B2'],['공포',20,'#F4D5C4'],['중립',10,'#EFE7DA'],['탐욕',20,'#DCE7D3'],['극탐욕',25,'#C5D8BA']]});
+  fetch(BASE+'fear_greed_history.csv',{cache:'no-store'}).then(x=>x.ok?x.text():'').then(t=>{
+    const pts=parseCSV(t||'').slice(1).filter(q=>/^\d{4}-\d{2}-\d{2}$/.test(q[0]||'')&&q[1]!=='')
+      .map(q=>({d:q[0],v:num(q[1])})).slice(-22);
+    mgSpark(el,pts);
+  }).catch(()=>{});
 }
 /* 상황판 카드마다 최근 1개월(거래일 22일) 추이 선. 이력(indices_history.csv)이 없으면 그냥 비워 둔다 */
 function boardSpark(pts,w,h){
@@ -2446,7 +2458,26 @@ function placeUnits(){
 }
 
 /* ---------- 렌더 ---------- */
+/* 보유 종목 줄 편집: 한 번에 한 줄만. 입력은 기존 처리(state 갱신·저장)를 그대로 쓰고,
+   취소하려고 시작 때의 값을 따로 쥔다. 줄 번호는 밀릴 수 있어 줄 객체로 가리킨다. */
+let editRef=null, editSnap=null;
+const EDIT_KEYS=['acct','code','qty','avg','fx'];
+function startEdit(i){
+  cancelEdit(true);
+  editRef=state.holdings[i]; editSnap={...editRef};
+  render();
+  const el=document.querySelector(`[data-i="${i}"][data-k="qty"]`);
+  if(el){ el.focus(); el.select&&el.select(); }
+}
+function cancelEdit(quiet){
+  if(!editRef) return;
+  EDIT_KEYS.forEach(k=>{ if(k in editSnap) editRef[k]=editSnap[k]; else delete editRef[k]; });
+  editRef=editSnap=null;
+  save(); if(!quiet) render();
+}
+function endEdit(){ editRef=editSnap=null; save(); render(); }
 function renderRows(){
+  if(editRef&&state.holdings.indexOf(editRef)<0){ editRef=editSnap=null; }
   const box=document.getElementById('holdings');
   document.getElementById('holdings-empty').style.display=state.holdings.length?'none':'block';
   const {rows}=compute();
@@ -2482,7 +2513,23 @@ function renderRows(){
           +(r.plOk?`<span class="rc-pl ${cls(r.pl)}">${r.pl>=0?'+':''}${wonShort(r.pl)}<b class="rc-ror">${pct(r.ror)}</b></span>`:'');
     }
     const mark=r.isUS?'$':'₩';
-    return `<div class="holding-row">
+    if(state.holdings[i]!==editRef){
+      const n=v=>{ const x=parseFloat(v); return isFinite(x)?x:null; };
+      const q=n(h.qty), a=n(h.avg), f=n(h.fx);
+      const qTxt=q===null?'-':q.toLocaleString('ko-KR',{maximumFractionDigits:6})+'주';
+      const aTxt=a===null?'-':mark+a.toLocaleString('ko-KR',{maximumFractionDigits:r.isUS?4:2});
+      return `<div class="holding-row ro">
+      <div class="hr-nm">${r.found
+        ?`<div class="hr-name" title="${esc(r.name)}">${tkBadge(r.name,r.code||h.code,1)}${r.isUS?'<span class="us-tag">US</span>':''}${esc(r.name)}</div><div class="hr-code">${esc(r.code||h.code||'')}</div>`
+        :`<div class="hr-name">${esc(h.code||'(종목 없음)')}</div>`}</div>
+      <div class="hr-qty" data-l="보유수량">${qTxt}</div>
+      <div class="hr-avg" data-l="평균매입가">${aTxt}${r.isUS&&f!==null?`<span class="rb-sub">매입환율 ${f.toLocaleString('ko-KR')}원</span>`:''}</div>
+      <div class="row-buy"${buy&&r.hasAvg?' data-l="매입금액"':''}>${buy}</div>
+      <div class="row-calc${err?' is-err':''}"${err?'':' data-l="평가금액 / 손익"'}>${calc}</div>
+      <div class="hr-act"><button class="row-edit" data-edit="${i}" title="수정" aria-label="수정">✏️</button><button class="row-del" data-del="${i}" title="삭제" aria-label="삭제">×</button></div>
+    </div>`;
+    }
+    return `<div class="holding-row edit">
       <div><select data-i="${i}" data-k="acct">${acctOptions(h.acct)}</select></div>
       <div class="search-wrap">
         <input data-i="${i}" data-k="code" value="${esc(h.code||'')}" autocomplete="off"
@@ -2496,9 +2543,7 @@ function renderRows(){
         ${r.isUS?`<div class="fx-wrap" title="매수할 때 적용된 원/달러 환율(증권사 잔고의 '매입환율'). 넣으면 환차손익까지 계산합니다">
           <span class="fx-l">매입환율</span>
           <input type="number" data-i="${i}" data-k="fx" value="${esc(h.fx??'')}" placeholder="선택" min="0" step="any"></div>`:''}</div>
-      <div class="row-buy"${buy&&r.hasAvg?' data-l="매입금액"':''}>${buy}</div>
-      <div class="row-calc${err?' is-err':''}"${err?'':' data-l="평가금액 / 손익"'}>${calc}</div>
-      <div><button class="row-del" data-del="${i}" title="삭제">×</button></div>
+      <div class="edit-btns"><button class="btn" data-esave>저장</button><button class="btn ghost" data-ecancel>취소</button></div>
     </div>`;
   };
   box.innerHTML=order.map(a=>{
@@ -2754,8 +2799,8 @@ function render(){
   if(fxEl){ const u=known.filter(r=>r.isUS), uf=u.filter(r=>r.hasFx);
     const fxSum=uf.reduce((t,r)=>t+r.fxPl,0);
     fxEl.innerHTML=!u.length?'':uf.length===u.length
-      ? `미국 종목 전부 매입환율이 들어가 있습니다 — 환차손익 <b class="${cls(fxSum)}">${(fxSum>=0?'+':'')+won(fxSum)}</b> 포함.`
-      : `미국 종목 ${uniq(u)}종목 중 <b>${uniq(uf)}종목</b>만 매입환율이 있습니다${uf.length?` (그 종목 환차손익 ${(fxSum>=0?'+':'')+won(fxSum)} 포함)`:''}.`; }
+      ? `미국 종목 전부 매입환율 반영 — 환차손익 <b class="${cls(fxSum)}">${(fxSum>=0?'+':'')+won(fxSum)}</b> 포함.`
+      : `미국 ${uniq(u)}종목 중 <b>${uniq(uf)}종목</b>만 매입환율 반영${uf.length?` (환차손익 ${(fxSum>=0?'+':'')+won(fxSum)} 포함)`:''}.`; }
   const exEl=document.getElementById('s-excl');
   if(exEl){ exEl.hidden=!excl;
     exEl.innerHTML=excl?`<b>${excl}</b>은(는) 매입원가·평가손익·수익률 합계에서 뺐습니다. `
@@ -2912,8 +2957,8 @@ function renderTotalReturn(known){
   if(note) note.innerHTML=(W||R)
     ? `매입원가 ${won(C)}${R?` 중 <b>${won(R)}</b>은 재투자분이라 내 돈 기준 원금은 <b>${won(C-R)}</b>입니다`:''}.`
       +(W?` 꺼내 쓴 배당 <b>${won(W)}</b>을 손익에 더했습니다.`:'')
-      +' 생활비로 쓴 배당은 ②에 넣지 마세요 — 꺼내 쓴 수익이지 다시 넣은 원금이 아닙니다.'
-    : '배당 탭의 \'지난 1년 받은 배당\'을 참고해 누적액을 어림해 넣어도 됩니다. 정확한 누적액은 증권사 앱의 배당·분배금 입금 내역에서 확인할 수 있습니다.';
+      +' 생활비로 쓴 배당은 ‘재투자한 배당·차익’ 칸에 넣지 마세요.'
+    : '누적액은 증권사 앱의 배당·분배금 입금 내역에서 확인하세요(어림해도 됩니다).';
 }
 document.addEventListener('input',e=>{
   const t=e.target; if(!t.dataset||t.dataset.tro===undefined) return;
@@ -2966,14 +3011,13 @@ function renderCgt(valid){
       <div class="dgauge-sub">${!t.rs.length
         ? `${cgtYear}년 기록이 없습니다. 아래에서 판 종목의 원화 실현손익을 추가하세요.`
         : over
-          ? `<span class="dv-warn">공제 ${trMan(CGT_DED)}만원을 ${won(t.net-CGT_DED)} 넘었습니다.</span> 넘는 부분에 ${trPct(CGT_RATE)}%, 약 <b>${won(t.tax)}</b>을 다음 해 5월에 신고·납부합니다.
-             손실 중인 종목을 올해 안에 팔면 그만큼 상계돼 세금이 줄어듭니다.`
+          ? `<span class="dv-warn">공제 ${trMan(CGT_DED)}만원을 ${won(t.net-CGT_DED)} 넘었습니다.</span> 넘는 부분에 ${trPct(CGT_RATE)}%, 약 <b>${won(t.tax)}</b>을 다음 해 5월에 신고·납부합니다. 같은 해(결제일 기준) 실현한 손실과 상계됩니다.`
           : t.net<0
-            ? `손실이 이익보다 <b>${won(-t.net)}</b> 많습니다. 올해 안에는 이익을 <b>${won(t.room)}</b>까지 실현해도 세금이 없습니다 — 손실은 다음 해로 넘어가지 않습니다.`
+            ? `손실이 이익보다 <b>${won(-t.net)}</b> 많습니다. 올해 안에는 이익을 <b>${won(t.room)}</b>까지 실현해도 세금이 없습니다(손실은 이월되지 않음).`
             : `올해 안에 이익을 <b>${won(t.room)}</b> 더 실현해도 세금이 없습니다.`}
-        ${t.hasKR?`<br>국내주식 과세분이 섞여 있어 예상 세액은 ${trPct(CGT_RATE)}%로 단순 계산했습니다. 국내 대주주 세율은 과세표준·보유기간에 따라 다릅니다.`:''}</div>
+        ${t.hasKR?`<br>국내주식 과세분이 섞여 있어 예상 세액은 ${trPct(CGT_RATE)}%로 단순 계산했습니다(국내 대주주는 과세표준·보유기간에 따라 다를 수 있음).`:''}</div>
     </div>`;
-  }).join('')+(owners.length>1?`<div class="cgt-note">부부는 공제를 <b>각자</b> ${trMan(CGT_DED)}만원씩 받습니다. 같은 종목도 명의를 나눠 두면 한 해 최대 ${trMan(CGT_DED*2)}만원까지 세금 없이 실현할 수 있지만, 신고도 각자 따로 합니다.</div>`:'');
+  }).join('')+(owners.length>1?`<div class="cgt-note">부부는 공제를 <b>각자</b> ${trMan(CGT_DED)}만원씩 받습니다. 명의별로 보유한 만큼 각자 공제되어 합쳐 최대 ${trMan(CGT_DED*2)}만원까지 세금 없이 실현할 수 있습니다(신고는 각자, 배우자에게 넘기는 건 증여·이월과세 별도 확인).</div>`:'');
 
   // 기록 목록
   const ownL=document.getElementById('cg-own-l'), ownS=document.getElementById('cg-own');
@@ -3050,7 +3094,7 @@ function renderOwnerSum(byAcct,total){
   accts().forEach(a=>{ const d=byAcct[a]; if(!d||!(d.val||d.buy)) return;
     const t=g[ownerOf(a)]; t.buy+=d.buy; t.val+=d.val; t.pl+=d.pl; t.n++; });
   box.innerHTML=`<div class="chart-title" style="margin-top:22px">명의자별</div>
-    <div class="chart-subtitle">계좌 카드에서 정한 명의 기준입니다 · 매입원가는 예수금 제외, 평가금액은 예수금 포함</div>
+    <div class="chart-subtitle">계좌 카드의 명의 기준 · 매입원가는 예수금 제외, 평가금액은 예수금 포함</div>
     <div class="table-wrap"><table class="data-table narrow">
     <thead><tr><th class="tl">명의자</th><th>계좌</th><th>매입원가</th><th>평가금액</th><th>평가손익</th><th>수익률</th><th>비중</th></tr></thead>
     <tbody>${g.map(t=>{ const rr=t.buy>0?t.pl/t.buy*100:0;
@@ -3277,13 +3321,12 @@ function renderReturn(){
   const estN=all.filter(r=>r.est).length, skipN=all.filter(r=>r.skip).length;
   noteBox.innerHTML=[
     trendAcct?`수익률 흐름은 계좌 선택과 관계없이 <b>전체 계좌</b> 기준입니다.`:'',
-    '도구를 연 날만 기록되므로 건너뛴 날은 다음 기록일에 한꺼번에 반영됩니다. 같은 날 여러 번 열면 마지막 값이 남습니다.',
-    '코스피는 기록할 때의 지수(장중이면 장중 값), S&amp;P 500은 한국 날짜 기준 전 거래일 종가(달러 기준)입니다.',
-    estN?`<b>추정</b> 표시는 이 기능을 넣기 전 기록이라 종목별 가격이 없어, 원금 변화를 입금으로 보고 걸러 낸 값입니다.`
-      +' 매도한 날이나 환율이 크게 움직인 날은 실제와 차이가 날 수 있습니다.'
-      +(firstExact?` ${esc(firstExact.d)}부터는 종목별 가격으로 정확히 계산합니다.`:' 다음 기록부터는 종목별 가격으로 정확히 계산합니다.')
-      +(skipN?` 추정치가 하루 25%를 넘은 ${skipN}일은 종목을 고친 날로 보고 <b>제외</b>(0%) 처리했습니다.`:''):'',
-    '가격 변동만 보는 수익률이라 배당·분배금은 들어가지 않습니다. 배당락일에 가격이 빠지는 만큼 낮게 보이고, 받은 배당을 예수금에 넣어도 수익률은 오르지 않습니다(비교 지수도 배당 미포함 지수입니다).'
+    '도구를 연 날만 기록되므로 건너뛴 날은 다음 기록일에 한꺼번에 반영됩니다.',
+    '코스피는 기록 시점 값, S&amp;P 500은 전 거래일 종가(달러)입니다.',
+    estN?`<b>추정</b> 표시는 종목별 가격이 없던 옛 기록이라 원금 변화를 입금으로 보고 걸러 낸 값입니다(매도일·환율 급변일은 차이 가능).`
+      +(firstExact?` ${esc(firstExact.d)}부터는 정확히 계산합니다.`:' 다음 기록부터는 정확히 계산합니다.')
+      +(skipN?` 추정치가 하루 25%를 넘은 ${skipN}일은 <b>제외</b>(0%) 처리했습니다.`:''):'',
+    '가격 변동만 보는 수익률이라 배당·분배금은 들어가지 않습니다(비교 지수도 배당 미포함).'
   ].filter(Boolean).map(t=>'※ '+t).join('<br>');
   renderMddA(rows); renderMddB();
 }
@@ -3364,10 +3407,10 @@ function renderMddA(rows){
     ['S&P 500',sx.dd,'#5B7FA3',1.4,[5,4]]],yr?(d=>d.slice(2,7).replace('-','.')):mdShort);
   const estN=rows.filter(r=>r.est).length;
   noteBox.innerHTML=[
-    '도구를 연 날의 값만 기록되므로, 열지 않은 날에 찍은 더 낮은 저점은 빠집니다. 그래서 실제 MDD보다 <b>작게</b> 나올 수 있습니다. 매일 한 번씩 열어 두면 정확해집니다.',
-    '입금·출금·매수·매도는 걸러 낸 운용 수익률 기준이라, 돈을 빼서 평가금액이 줄어든 것은 낙폭으로 잡히지 않습니다.',
-    estN?`이 기간에 <b>추정</b> 구간 ${estN}일이 섞여 있습니다(위 수익률 흐름 표의 '추정' 표시와 같음).`:'',
-    '배당·분배금은 들어가지 않는 가격 기준입니다. 비교 지수도 배당 미포함 지수입니다.'
+    '도구를 연 날의 값만 기록되므로 실제 MDD보다 <b>작게</b> 나올 수 있습니다.',
+    '입출금은 걸러 낸 운용 수익률 기준이라 돈을 빼서 줄어든 평가금액은 낙폭으로 잡히지 않습니다.',
+    estN?`이 기간에 <b>추정</b> 구간 ${estN}일이 섞여 있습니다.`:'',
+    '배당·분배금은 들어가지 않는 가격 기준입니다.'
   ].filter(Boolean).map(t=>'※ '+t).join('<br>');
 }
 
@@ -3485,13 +3528,13 @@ async function renderMddB(){
   const cov=totalVal>0?okVal/totalVal*100:100;
   const nm=a=>a.slice(0,4).map(p=>esc(p.name||p.code)).join(', ')+(a.length>4?` 외 ${a.length-4}종목`:'');
   noteBox.innerHTML=[
-    '<b>추정치입니다.</b> 지금 보유 수량을 과거에도 똑같이 들고 있었다고 가정했습니다. 그동안 사고판 것·입출금은 반영하지 않습니다.',
-    `계산에 넣은 종목은 지금 평가금액의 <b>${cov.toFixed(1)}%</b>입니다. 예수금은 빼고 계산했습니다.`,
+    '<b>추정치입니다.</b> 지금 보유 수량을 과거에도 들고 있었다고 가정했고, 사고판 것·입출금은 반영하지 않습니다.',
+    `계산에 넣은 종목은 지금 평가금액의 <b>${cov.toFixed(1)}%</b>입니다(예수금 제외).`,
     short.length?`상장한 지 얼마 안 돼 시세가 60거래일 미만인 종목은 뺐습니다: ${nm(short)}`:'',
     miss.length?`과거 시세를 찾지 못한 종목은 뺐습니다: ${nm(miss)}`:'',
     commonStart>fromD?`모든 종목의 시세가 있는 ${ymd(commonStart)}부터 계산했습니다.`:'',
-    ok.some(p=>p.isUS)?'미국 종목은 한국 날짜 기준 전 거래일 종가에 그날 원/달러 환율을 곱했습니다(환율 변동 포함).':'',
-    '종가 기준이라 장중 저점은 빠지고, 배당·분배금은 들어가지 않습니다(배당락일 하락이 낙폭에 포함됨).'
+    ok.some(p=>p.isUS)?'미국 종목은 전 거래일 종가에 그날 원/달러 환율을 곱했습니다(환율 변동 포함).':'',
+    '종가 기준이라 장중 저점은 빠지고, 배당·분배금은 들어가지 않습니다.'
   ].filter(Boolean).map(t=>'※ '+t).join('<br>');
 }
 
@@ -4052,21 +4095,14 @@ function renderDivAcct(list,usSkip,noData){
        <td class="down">-${won(w)}</td><td>${won(pre-w)}</td><td>${won((pre-w)/12)}</td>` : '';
 
   const miss=[];
-  if(usSkip) miss.push(`미국 <b>${usSkip}종</b>은 배당 기록이 없습니다(무배당이거나 환율을 아직 못 받았습니다).`);
-  if(noData) miss.push(`국내 <b>${noData}종</b>은 배당·분배금 기록이 없습니다. 분배가 거의 없는 성장형 ETF이거나 아직 수집 범위 밖입니다.`);
+  if(usSkip) miss.push(`미국 <b>${usSkip}종</b>은 배당 기록이 없습니다.`);
+  if(noData) miss.push(`국내 <b>${noData}종</b>은 배당·분배금 기록이 없습니다(성장형 ETF 등).`);
   document.getElementById('div-tax-note').innerHTML=
-    `<b>일반계좌</b>만 배당을 받는 시점에 ${trPct(DIV_WHT)}%를 뗍니다. 과세 대상은 분배금 전액이 아니라 <b>과세표준액</b>입니다
-     — 국내상장 해외 ETF는 분배금과 과표증분 중 작은 쪽까지만 과세하기 때문입니다.<br>
-     <b>연금저축·IRP</b>는 과세이연이라 지금은 세금이 없고, 연금으로 받을 때 연금소득세를 냅니다.
-     <b>ISA</b>도 지금은 떼지 않고 만기에 순이익 기준으로 정산합니다(일반형 ${trMan(TR.ISA.taxFreeGeneral)}만원·서민형·농어민형 ${trMan(TR.ISA.taxFreePreferential)}만원 비과세, 초과분 ${trPct(TR.ISA.excessRate)}% 분리과세).<br>
-     <b>미국 종목</b>은 현지에서 <b>${trPct(US_DIV_WHT)}%</b>를 떼고 그것으로 끝납니다. 국내 세율(${trPct(TR.FIN_INCOME.withholding)}%)보다 높아 추가로 내지 않고
-     지방소득세도 붙지 않습니다. 다만 금융소득종합과세 ${trMan(TR.FIN_INCOME.threshold)}만원 한도에는 그대로 합산됩니다.<br>
-     <b>미국 배당의 원화 금액은 두 가지로 셉니다.</b> 지난 1년 <b>실제로 받은 금액</b>(종목별 표의 '실지급', 달력의 이미 받은 달)은
-     회차마다 <b>받은 날의 환율</b>${FX_SRC?`(${esc(FX_SRC)})`:''}로 환산했습니다. 세법이 외화 소득을 수입시기의 기준환율로 환산하기 때문입니다.
-     반면 <b>예상 연 배당금·월평균·이 계좌별 표·종합과세 막대</b>는 앞으로 받을 돈이라 같은 달러를 <b>오늘 환율</b>로 환산했습니다.
-     작년 환율로 앞으로를 세면 그 사이 환율이 움직인 만큼 부풀거나 줄어듭니다. 실제로 받을 원화는 받는 날 환율에 따라 달라집니다.<br>
-     다만 <b>개별주</b>는 세법상 기준일이 지급일이 아니라 <b>배당 결의일</b>일 수 있습니다.
-     결의일은 지급일보다 3~6주 앞서므로 그만큼 오차가 남습니다. 확정 금액은 홈택스 지급명세서를 보세요.`
+    `<b>일반계좌</b>만 배당 때 ${trPct(DIV_WHT)}%를 뗍니다(과세 대상은 분배금 전액이 아닌 <b>과세표준액</b>).<br>
+     <b>연금저축·IRP</b>는 과세이연(연금 수령 때 연금소득세), <b>ISA</b>는 만기에 순이익 기준으로 정산합니다(일반형 ${trMan(TR.ISA.taxFreeGeneral)}만원·서민형·농어민형 ${trMan(TR.ISA.taxFreePreferential)}만원 비과세, 초과분 ${trPct(TR.ISA.excessRate)}% 분리과세).<br>
+     <b>미국 종목</b>은 현지에서 <b>${trPct(US_DIV_WHT)}%</b>를 떼고 끝납니다(국내 세율 ${trPct(TR.FIN_INCOME.withholding)}%보다 높아 추가 납부·지방소득세 없음). 다만 금융소득종합과세 ${trMan(TR.FIN_INCOME.threshold)}만원 한도에는 합산됩니다.<br>
+     미국 배당의 '실지급'은 <b>받은 날 환율</b>${FX_SRC?`(${esc(FX_SRC)})`:''}, 예상 연 배당금·월평균·계좌별 표·종합과세 막대는 <b>오늘 환율</b>로 환산했습니다.
+     <b>개별주</b>는 세법상 기준일이 배당 결의일(지급일보다 3~6주 앞)일 수 있어 오차가 있으니, 확정 금액은 홈택스 지급명세서로 확인하세요.`
     +(miss.length?'<br>'+miss.join(' '):'');
 }
 /* 과표를 모르는 종목이 있으면 한 점이 아니라 구간으로 보여준다.
@@ -4121,17 +4157,13 @@ function renderDivGauge(list){
   document.getElementById('div-gauge').innerHTML=
     `<div class="dgauge">${bars}
        <div class="dgauge-sub">
-         ${unk>0?`옅은 칸은 <b>과표를 아직 모르는 ${nUnk}종</b>입니다. 분배금 전액이 과세된다고 가정한 상한이라,
-                  실제로는 이보다 낮습니다 — 커버드콜·채권형은 과표가 분배금보다 훨씬 작습니다.<br>`:''}
-         ${hi>0?`파란 칸은 <b>고배당 분리과세 대상 ${nHi}종 ${won(hi)}</b>입니다.
-                  종합소득세 신고 때 <b>분리과세를 신청하면</b> 이 몫은 위 한도 계산에서 빠지고
-                  ${trMan(LIMIT)}만원 초과분도 20~30%로 끝납니다(신청하지 않으면 그대로 합산됩니다).
-                  다만 <b>건강보험료는 줄지 않습니다</b> — 세율만 낮추고 소득 자체를 줄이는 제도가 아닙니다.<br>`:''}
-         이 막대는 <b>일반계좌 배당만</b> 셉니다. 연금저축·IRP·ISA는 금융소득 종합과세 대상이 아닙니다.
-         ${owners.length>1?`한도는 <b>사람마다 따로</b> ${trMan(LIMIT)}만원입니다. 계좌 카드에서 정한 명의 기준으로 나눴습니다. `:''}
-         실제 판정에는 예금·채권 이자와 다른 금융기관 배당까지 합산되므로, 여기 숫자만으로 단정하지 마세요.
-         ${HIDIV_STAMP?`<br><span style="font-size:12px;color:#8B8276">고배당기업 명단은 거래소 KIND 공시 기준 ${esc(HIDIV_STAMP)} 수집분입니다.
-           기업이 스스로 공시하는 자율공시라, 요건을 채웠어도 공시하지 않은 기업은 이 명단에 없습니다.</span>`:''}
+         ${unk>0?`옅은 칸은 <b>과표를 아직 모르는 ${nUnk}종</b>입니다(분배금 전액 과세를 가정한 상한이라 실제는 더 낮습니다).<br>`:''}
+         ${hi>0?`파란 칸은 <b>고배당 분리과세 대상 ${nHi}종 ${won(hi)}</b>입니다. 신고 때 <b>분리과세를 신청하면</b> 이 몫은 한도 계산에서 빠지고
+                  ${trMan(LIMIT)}만원 초과분도 20~30%로 끝납니다(<b>건강보험료는 줄지 않습니다</b>).<br>`:''}
+         <b>일반계좌 배당만</b> 셉니다(연금저축·IRP·ISA 제외).
+         ${owners.length>1?`한도는 <b>사람마다 따로</b> ${trMan(LIMIT)}만원입니다. `:''}
+         실제 판정엔 예금·채권 이자와 타 금융기관 배당까지 합산되므로 숫자만으로 단정하지 마세요.
+         ${HIDIV_STAMP?`<br><span style="font-size:12px;color:#8B8276">고배당기업 명단은 KIND 공시 기준 ${esc(HIDIV_STAMP)} 수집분입니다(자율공시라 일부 빠질 수 있음).</span>`:''}
        </div>
      </div>`;
 }
@@ -4350,11 +4382,9 @@ function renderDetail(all,total){
   const fnote = detailFilter
     ? `<b>${esc(detailFilter)}</b>${dnote?` (${esc(dnote)})`:''} 계좌만 보고 있습니다. ` : '';
   note.innerHTML = fnote
-    + '<b>성격이 같은 계좌끼리</b> 같은 종목을 묶어 보여줍니다 — 연금저축1·2 는 합치고, '
-    + '연금·ISA·일반은 세금이 달라 따로 둡니다. 매입단가는 수량 가중평균입니다(평단 미입력 로트는 평균에서 뺍니다).'
+    + '<b>성격이 같은 계좌끼리</b> 같은 종목을 묶어 보여줍니다(연금·ISA·일반은 따로). 매입단가는 수량 가중평균입니다.'
     + (multi ? ` 이번에 <b>${multi}건</b>이 묶였습니다.` : '')
-    + (rows.some(r=>r.isUS) ? '<br>※ 미국 종목은 보유 종목 탭에서 <b>매입환율</b>을 넣은 종목만 원화 손익에 환차손익이 들어갑니다. '
-      +'넣지 않은 종목은 매입금액·평가금액을 <b>모두 오늘 환율</b>로 환산한 값입니다(달러로 번 만큼만 본 손익).' : '');
+    + (rows.some(r=>r.isUS) ? '<br>※ 미국 종목은 <b>매입환율</b>을 넣은 종목만 환차손익이 원화 손익에 들어갑니다.' : '');
 
   body.innerHTML=rows.slice().sort((a,b)=>b.val-a.val).map(r=>{
     const miss=t=>`<span class="miss">${t}</span>`;
@@ -4430,7 +4460,7 @@ function renderInsight(valid,byAsset,total,byAcct){
   else if(keys.length<=2) m+=`자산군이 ${keys.length}개뿐이라 분산 효과는 제한적입니다. `;
   else m+=`자산군이 ${keys.length}개로 나뉘어 있습니다. `;
   m+=`절세계좌(연금저축·IRP·ISA)에는 <strong>${taxPct.toFixed(1)}%</strong>가 담겨 있습니다. `;
-  m+= taxPct<50 ? `일반계좌 비중이 큰 편입니다. 배당·분배금이 나오는 자산일수록 절세계좌로 옮길 때 효과가 커집니다.`
+  m+= taxPct<50 ? `일반계좌 비중이 큰 편입니다.`
                 : `절세계좌를 잘 활용하고 계십니다.`;
   d.innerHTML=m;
 }
@@ -4564,11 +4594,18 @@ document.addEventListener('click',e=>{
     state.holdings[+input.dataset.i].code=pick.dataset.pick;
     save(); closeMenus(); render(); return;
   }
+  const ed=e.target.closest('[data-edit]');
+  if(ed){ startEdit(+ed.dataset.edit); return; }
+  if(e.target.closest('[data-esave]')){ endEdit(); return; }
+  if(e.target.closest('[data-ecancel]')){ cancelEdit(); return; }
   const del=e.target.closest('[data-del]');
   if(del){ state.holdings.splice(+del.dataset.del,1); save(); render(); return; }
   if(!e.target.closest('.search-wrap')) closeMenus();
 });
 document.addEventListener('keydown',e=>{
+  const row=e.target.closest&&e.target.closest('.holding-row.edit');
+  if(row&&e.key==='Escape'&&!document.querySelector('.search-menu.on')){ cancelEdit(); return; }
+  if(row&&e.key==='Enter'&&e.target.tagName==='INPUT'&&!e.isComposing){ e.preventDefault(); endEdit(); return; }
   if(e.key==='Escape') closeMenus();
 });
 // 접었는지 펼쳤는지 기억한다. 다시 열었을 때 그대로 보이는 편이 낫다.
@@ -6076,8 +6113,7 @@ function renderReview(){
   if(missBox){
     missBox.innerHTML = miss.length
       ? `📋 <b>캡처에 없는 열은 비워 두었습니다.</b><br>${miss.join('<br>')}<br>
-         증권사 앱에서 표를 좌우로 밀어 그 열이 보이게 다시 캡처하시면 자동으로 채워집니다.<br>
-         그대로 두고 직접 입력하셔도 됩니다.`
+         그 열이 보이게 다시 캡처하거나 직접 입력하세요.`
       : '';
     missBox.style.display = miss.length ? 'block' : 'none';
   }
@@ -6089,8 +6125,7 @@ function renderReview(){
   if(!ocrRows.length){
     body.innerHTML='<tr><td colspan="6" style="text-align:left;color:#8B8276;padding:20px">'
       +'<b>종목을 찾지 못했습니다.</b><br><br>'
-      +'글자가 더 크게 나오도록 확대해 다시 캡처해 보세요. '
-      +'아래는 실제로 읽어낸 글자입니다. 종목명이 깨져 보인다면 캡처 화질 문제입니다.'
+      +'확대해 다시 캡처해 보세요. 아래는 읽어낸 글자입니다.'
       +'<pre style="margin-top:12px;padding:12px;background:#EFE7DA;border-radius:8px;'
       +'white-space:pre-wrap;font-size:11px;max-height:220px;overflow:auto">'
       +esc(ocrRaw.slice(0,2000)||'(읽어낸 글자가 없습니다)')+'</pre></td></tr>';
@@ -7104,12 +7139,11 @@ function renderSumViz(priced,cashSum){
         scales:{x:{ticks:{maxTicksLimit:6,font:{family:'Pretendard',size:11},color:'#8B8276'},grid:{display:false}},
           y:{ticks:{callback:v=>wonShort(v),font:{family:'Pretendard',size:11},color:'#8B8276'},grid:{color:'#EFE7DA'}}}}});
     const kinds=new Set(have.map(x=>serKind(x.g)));
-    const msg=['현재 보유 수량 기준 · 분배금·예수금 제외 · 미국 종목은 그날 원/달러 환율로 환산'];
-    if(have.some(x=>serKind(x.g)==='월말'&&!x.pts.recent)) msg.push('일부 국내 주식·미국 종목은 월말 종가뿐이라 짧은 기간(1주·1개월)에는 점이 적습니다');
-    else if(kinds.has('월말')) msg.push('국내 주식·미국 종목은 최근 2개월 일봉 + 그 이전 월말 종가로 그립니다');
+    const msg=['현재 보유 수량 기준 · 분배금·예수금 제외'];
+    if(have.some(x=>serKind(x.g)==='월말'&&!x.pts.recent)) msg.push('일부 종목은 월말 종가뿐이라 짧은 기간엔 점이 적습니다');
     if(kinds.has('일별')){ const last=have.filter(x=>serKind(x.g)==='일별').map(x=>(x.pts.filter(p=>p.d<TODAY_KST).pop()||{}).d).filter(Boolean).sort()[0];
-      if(last) msg.push(`국내 ETF 일별 시세는 ${last}까지 있고, 오늘은 현재가로 잇습니다`); }
-    if(r.cut) msg.push(`가장 늦게 상장한 종목에 맞춰 ${r.from}부터 그렸습니다`);
+      if(last) msg.push(`국내 ETF 시세는 ${last}까지, 오늘은 현재가`); }
+    if(r.cut) msg.push(`가장 늦게 상장한 종목에 맞춰 ${r.from}부터`);
     if(miss.length) msg.push(`시세 이력이 없어 빠진 종목: ${miss.map(x=>x.g.name||x.g.code).join(', ')}`);
     note.innerHTML=msg.map(esc).join('<br>');
   });
@@ -7154,10 +7188,9 @@ function renderHeat(have,miss){
     const c=heatBg(r,cap); return `<td class="${k||''}" style="background:${c.bg};color:${c.fg}">${(r>0?'+':'')+r.toFixed(1)}</td>`; };
   tb.innerHTML='<thead><tr><th>연도</th>'+Array.from({length:12},(_,i)=>`<th>${i+1}월</th>`).join('')+'<th>연간</th></tr></thead><tbody>'
     +rows.map(r=>`<tr><th>${r.y}</th>${r.m.map(v=>cell(v,10)).join('')}${cell(r.n?r.yr:null,30,'sum')}</tr>`).join('')+'</tbody>';
-  const msg=['단위 % · 각 달 마지막 시세 기준 · 이번 달은 오늘 현재가까지 · 연간은 그해 칸들을 이어 곱한 값(빈 칸 제외)'];
+  const msg=['단위 % · 각 달 마지막 시세 기준(이번 달은 현재가)'];
   const daily=have.filter(x=>serKind(x.g)==='일별').map(x=>(x.pts.filter(p=>p.d<TODAY_KST).pop()||{}).d).filter(Boolean).sort()[0];
-  if(daily) msg.push(`국내 ETF 시세 이력이 ${daily}까지라, 그 뒤 달은 해당 ETF를 ${daily} 값으로 두고 계산합니다(이번 달은 현재가 반영)`);
-  if(have.some(x=>serKind(x.g)==='월말')) msg.push('국내 주식·미국 종목은 월말 종가 이력만 있습니다');
+  if(daily) msg.push(`국내 ETF 이력은 ${daily}까지라 그 뒤 달은 그 값으로 계산합니다`);
   if(miss.length) msg.push(`시세 이력이 없어 빠진 종목: ${miss.map(x=>x.g.name||x.g.code).join(', ')}`);
   note.innerHTML=msg.map(esc).join('<br>');
 }
@@ -7235,11 +7268,11 @@ function renderCmp(priced){
       +`<td class="tl"><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:${x.col};margin-right:6px"></i>${esc(x.c.name)}<div class="th-sub">${esc(x.c.idx?'':x.c.code+' · ')}${where(x.c)}</div></td>`
       +`<td class="${x.ret==null?'':cls(x.ret)}">${f(x.ret)}</td><td class="${x.mdd?'down':''}">${f(x.mdd)}</td>`
       +`<td>${x.vol==null?'–':x.vol.toFixed(1)+'%'}</td><td>${monthly?'월말':x.kind}</td></tr>`).join('');
-    const msg=[`시작일(${from}) 값을 100으로 맞춘 가격 흐름입니다 · 분배금·배당은 빠진 가격 수익률`];
-    if(ok.some(x=>x.c.isUS)) msg.push('미국 종목과 S&P 500·나스닥은 달러 가격 그대로입니다(환율 변동 미반영)');
-    if(monthly) msg.push('월말 종가만 있는 종목이 있어 모두 월말 기준으로 맞췄습니다(최대 낙폭·변동성도 월말 기준이라 일별보다 작게 나옵니다)');
-    const ld=lastDaily(ok); if(ld) msg.push(`국내 ETF 일별 시세는 ${ld}까지 있고, 오늘은 현재가로 잇습니다`);
-    if(ps&&first>ps) msg.push(`가장 늦게 시작한 이력에 맞춰 ${first}부터 비교했습니다`);
+    const msg=[`시작일(${from})을 100으로 맞춘 가격 흐름 · 분배금 제외`];
+    if(ok.some(x=>x.c.isUS)) msg.push('미국 종목과 S&P 500·나스닥은 달러 가격 기준(환율 미반영)');
+    if(monthly) msg.push('월말 종가만 있는 종목이 있어 모두 월말 기준입니다(낙폭·변동성은 일별보다 작게 나옴)');
+    const ld=lastDaily(ok); if(ld) msg.push(`국내 ETF 시세는 ${ld}까지, 오늘은 현재가`);
+    if(ps&&first>ps) msg.push(`가장 늦게 시작한 이력에 맞춰 ${first}부터 비교`);
     if(bad.length) msg.push(`시세 이력이 없어 빠진 것: ${bad.map(x=>x.c.name).join(', ')}`);
     note.innerHTML=msg.map(esc).join('<br>');
   });
@@ -7299,10 +7332,9 @@ function renderWatch(priced){
     if(tok!==WL_TOK) return;
     body.innerHTML=show.map((r,n)=>row(r,list[n]||null)).join('');
     const xs=show.map((r,n)=>({c:{code:r.i&&r.i.code,isUS:r.i&&r.i.cur==='USD',assetClass:r.i&&r.i.assetClass},pts:list[n]})).filter(x=>x.c.code);
-    const msg=['현재가·오늘 등락은 시세 CSV 기준 · 1주·1개월·1년은 그 무렵 종가와 현재가를 비교한 가격 수익률(분배금 제외)',
-      '52주 최고·최저는 이력에 있는 종가 기준이라 실제 장중 고저와 다를 수 있습니다 · 이력이 모자란 칸은 – 로 둡니다'];
-    const ld=lastDaily(xs); if(ld) msg.push(`국내 ETF 일별 시세가 ${ld}까지라 그 뒤 기간(1주·1개월)은 – 로 나올 수 있습니다`);
-    if(xs.some(x=>hasData(x)&&!x.pts.recent&&gapMed(x.pts)>=20)) msg.push('일부 국내 주식·미국 종목은 월말 종가 이력만 있어 1주·1개월은 – , 52주 고저는 월말 종가 기준입니다');
+    const msg=['기간 수익률은 종가 기준 가격 수익률(분배금 제외) · 52주 고저는 종가 기준이라 장중 고저와 다를 수 있습니다 · 이력이 모자란 칸은 –'];
+    const ld=lastDaily(xs); if(ld) msg.push(`국내 ETF 시세는 ${ld}까지라 1주·1개월은 – 일 수 있습니다`);
+    if(xs.some(x=>hasData(x)&&!x.pts.recent&&gapMed(x.pts)>=20)) msg.push('일부 종목은 월말 종가 이력만 있어 52주 고저도 월말 기준입니다.');
     const no=xs.filter(x=>!hasData(x)); if(no.length) msg.push(`시세 이력이 없는 종목 ${no.length}개`);
     note.innerHTML=msg.map(esc).join('<br>');
   });

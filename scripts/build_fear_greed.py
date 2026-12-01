@@ -18,6 +18,7 @@ from datetime import datetime, timedelta, timezone
 
 URL = "https://production.dataviz.cnn.io/index/fearandgreed/graphdata"
 OUT_PATH = os.environ.get("FEAR_GREED_PATH", "data/fear_greed.csv")
+HIST_PATH = os.environ.get("FEAR_GREED_HIST_PATH", "data/fear_greed_history.csv")
 KST = timezone(timedelta(hours=9))
 HEADERS = {
     "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -46,7 +47,9 @@ def main():
     try:
         req = urllib.request.Request(URL, headers=HEADERS)
         with urllib.request.urlopen(req, timeout=20) as r:
-            fg = json.loads(r.read().decode("utf-8"))["fear_and_greed"]
+            raw = json.loads(r.read().decode("utf-8"))
+        fg = raw["fear_and_greed"]
+        hist = (raw.get("fear_and_greed_historical") or {}).get("data") or []
         score = float(fg["score"])
         if not 0 <= score <= 100:
             raise ValueError(f"범위 밖 점수 {score}")
@@ -72,6 +75,22 @@ def main():
         w.writerow(["이름", "값", "등급", "전일", "1주전", "1개월전", "1년전", "기준시각"])
         w.writerow(row)
     print(f"완료: {OUT_PATH} — {row[1]} {row[2]} (기준 {stamp})", file=sys.stderr)
+
+    # 일별 이력(첫 화면 1개월 추이선용). CNN 이 주는 약 1년치를 날짜별 마지막 값으로 정리한다.
+    try:
+        by_day = {}
+        for p in hist:
+            d = datetime.fromtimestamp(float(p["x"]) / 1000, tz=timezone.utc).strftime("%Y-%m-%d")
+            by_day[d] = r1(p["y"])
+        if len(by_day) >= 5:
+            with open(HIST_PATH, "w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f)
+                w.writerow(["날짜", "값"])
+                for d in sorted(by_day):
+                    w.writerow([d, by_day[d]])
+            print(f"완료: {HIST_PATH} ({len(by_day)}일)", file=sys.stderr)
+    except Exception as exc:
+        print(f"  [warn] 공포·탐욕 이력 실패 — 기존 파일 유지: {exc}", file=sys.stderr)
 
 
 if __name__ == "__main__":
