@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <script src="https://ttokjaetv.github.io/member-lock.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://ttokjaetv.github.io/textsize-v1.js"></script>
 <title>포트폴리오 관리 도구 · 똑재TV</title>
 <link rel="icon" href="/favicon.ico">
 <meta name="description" content="연금저축·IRP·ISA·일반계좌에 흩어진 국내 ETF와 미국 직투를 한 화면에. 자동 시세, 배당·분배금, IRP 70% 한도, 해외주식 양도차익 250만원 공제, 자산 추이까지. 무료, 로그인 없이 브라우저에서 바로.">
@@ -269,7 +270,7 @@ input::placeholder{color:#BFB6A6;font-weight:500}
 .ask-b-d{display:block;font-size:12px;font-weight:600;color:var(--ink-mute);margin-top:3px;line-height:1.5}
 
 /* 3지선다 세그먼트 버튼 (안 묶음 / 성격별 / 전부) */
-.seg{display:inline-flex;border:1.5px solid var(--border);border-radius:10px;overflow:hidden;flex:none}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:1.5px solid var(--border);border-radius:10px;overflow:hidden;flex:none}
 .seg-b{font-family:inherit;font-size:12.5px;font-weight:800;padding:8px 13px;cursor:pointer;
   background:var(--white);color:var(--ink-mute);border:none;border-left:1.5px solid var(--border);
   transition:all .15s ease;white-space:nowrap}
@@ -549,6 +550,7 @@ input::placeholder{color:#BFB6A6;font-weight:500}
 .chart-title{font-size:18px;font-weight:800;letter-spacing:-.3px;margin-bottom:4px}
 .chart-subtitle{font-size:13px;font-weight:500;color:var(--ink-mute);margin-bottom:18px}
 .chart-container{height:300px;position:relative}
+.chart-container canvas{max-width:100%}
 
 .gauge-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
 .gauge-name{font-size:14px;font-weight:800}
@@ -778,7 +780,7 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
   body{padding:16px 12px}
   header{margin-bottom:20px;flex-wrap:wrap}
   .card{padding:18px 16px;margin-bottom:20px;border-radius:16px}
-  .board{grid-template-columns:repeat(3,1fr) !important;border-radius:14px;margin-bottom:22px}
+  .board{grid-template-columns:repeat(auto-fit,minmax(max(100px,calc((100% - 2px)/3)),1fr)) !important;border-radius:14px;margin-bottom:22px}
   .bi{padding:11px 6px}
   .bi-name{font-size:10px;margin-bottom:4px}
   .bi-val{font-size:15px;letter-spacing:-.4px}
@@ -791,7 +793,8 @@ footer{text-align:center;padding:40px 0 20px;color:var(--ink-mute);font-size:12p
   .top-cta{flex-direction:column;align-items:stretch;padding:16px}
   .top-cta-links{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .top-cta-link{justify-content:center}
-  .grid-2{grid-template-columns:1fr;gap:14px}
+  .grid-2{grid-template-columns:minmax(0,1fr);gap:14px}
+  .grid-2>*{min-width:0}
   .grid-4{grid-template-columns:1fr 1fr;gap:10px}
   .stat-card{padding:16px;border-radius:14px}.stat-value{font-size:20px}
   .holding-head{display:none}
@@ -2445,7 +2448,7 @@ function placeUnits(){
     if(inp.value===''||!inp.offsetWidth||inp.scrollWidth>inp.clientWidth+1){ tag.style.visibility='hidden'; return; }
     ['fontFamily','fontSize','fontWeight','fontVariantNumeric','letterSpacing'].forEach(k=>{ unitMeasure.style[k]=cs[k]; });
     unitMeasure.textContent=inp.value;
-    const w=unitMeasure.getBoundingClientRect().width;
+    const w=unitMeasure.offsetWidth;   // CSS px (글씨 크기 확대에 안 흔들림)
     const left=parseFloat(cs.paddingLeft)+parseFloat(cs.borderLeftWidth)+w+4-inp.scrollLeft;
     tag.style.left=Math.round(left)+'px';
     tag.style.fontSize=cs.fontSize;
