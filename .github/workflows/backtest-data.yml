@@ -22,6 +22,10 @@ on:
         description: "daily / weekly / monthly"
         required: false
         default: "daily"
+      full:
+        description: "1 = 국내 ETF·주식 가격 전 기간 다시 받기(네이버)"
+        required: false
+        default: "0"
 
 permissions:
   contents: write
@@ -62,12 +66,13 @@ jobs:
       - name: 원달러 환율 (매매기준율, 끝난 달)
         continue-on-error: true
         run: python scripts/build_fx_history.py
-      # ★ 국내 ETF 일봉: 일봉은 최근 2개월만 다시 받아 합친다(전체 기간을 받지 않는다).
+      # ★ 국내 ETF 일봉: 최근 2개월만 받아 합친다. 네이버가 과거를 다시 보정한 종목(겹치는 값이 다름)만
+      #   전 기간을 다시 받는다. 전 종목을 한 번에 다시 받으려면 수동 실행에서 full=1.
       #   SKIP_FRESH=0 이 꼭 필요하다 — Actions 는 매번 새로 내려받아 파일 수정시각이 전부 '오늘'이라,
       #   기본값(1)이면 '오늘 이미 갱신함'으로 보고 전 종목을 건너뛴다(2026-11-01 월간이 1,186개 중 10개만 받은 원인).
-      #   월간 모드는 아래 '매월' 단계가 같은 일을 하니 여기선 건너뛴다.
+      #   월간 모드와 full=1 은 아래 '국내 ETF·주식 가격' 단계가 같은 일을 하니 여기선 건너뛴다.
       - name: 국내 ETF 일봉 (네이버, 최근 2개월 이어받기)
-        if: steps.mode.outputs.mode != 'monthly'
+        if: steps.mode.outputs.mode != 'monthly' && github.event.inputs.full != '1'
         continue-on-error: true
         env:
           SKIP_FRESH: "0"
@@ -101,9 +106,10 @@ jobs:
 
       # ── 매월 ────────────────────────────────────────
       - name: 국내 ETF·주식 가격 (네이버)
-        if: steps.mode.outputs.mode == 'monthly'
+        if: steps.mode.outputs.mode == 'monthly' || github.event.inputs.full == '1'
         continue-on-error: true
         env:
+          FULL: ${{ github.event.inputs.full }}    # 예약 실행은 빈 값 → 증분
           SKIP_FRESH: "0"    # Actions 는 파일 수정시각이 전부 오늘이라 기본값(1)이면 전 종목을 건너뛴다
         run: |
           python scripts/build_price_history.py kr_etf

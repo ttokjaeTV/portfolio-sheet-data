@@ -21,7 +21,9 @@
 
 이어받기
   기본(증분): 파일이 있으면 마지막 2개월부터 다시 받아 합친다. 없으면 전체 기간.
-  FULL=1   : 있어도 전체 기간을 다시 받는다.
+             ★ 국내(kr_etf·kr_stock)는 네이버가 분배금·분할 때 과거 전체를 다시 보정한다. 겹치는 구간이
+               저장본과 하나라도 다르면 그 종목은 전 기간을 다시 받아 파일을 바꾼다(보정 기준 섞임 방지).
+  FULL=1   : 있어도 전체 기간을 다시 받는다. 국내는 합치지 않고 바꾼다.
   LIMIT=N  : 이번 실행에서 처리할 종목 수 상한 (샌드박스 시간 제한 대비)
   SKIP_FRESH=1 : 오늘 이미 갱신한 파일은 건너뛴다(백필 이어 돌리기용, 기본 켜짐)
 
@@ -149,6 +151,33 @@ def start_for(path, months_back):
     return f"{y:04d}{m:02d}01"
 
 
+def rebased(old, new):
+    """겹치는 키(날짜/월) 중 값이 하나라도 다르면 True. 저장본 마지막 행은 장중 값일 수 있어 뺀다."""
+    prev = {r[0]: r[1] for r in old[:-1]}
+    return any(k in prev and float(prev[k]) != float(v) for k, v in new)
+
+
+def fetch_adjusted(path, fetch):
+    """네이버 국내 가격(소급 보정되는 값)용. fetch(시작일) → [(키, 종가)]
+    → (저장할 행, 보정이 바뀌어 전체를 다시 받았는지). 빈 응답이면 (None, False).
+    전체 응답이 저장본보다 짧으면 예외 — 파일을 그대로 두고 다음 실행 때 다시 시도한다."""
+    old = read_rows(path)
+    start = start_for(path, 2)
+    new = fetch(start)
+    if not new:
+        return None, False
+    changed = False
+    if start != EARLIEST:
+        if not rebased(old, new):
+            return merge(old, new), False
+        new, changed = fetch(EARLIEST), True
+    got = dict(new)
+    missing = sum(r[0] not in got for r in old[:-1])
+    if old and (not got or min(got) > old[0][0] or missing > len(old) // 100):
+        raise ValueError(f"전체 응답이 저장본보다 짧음 (저장 {len(old)} · 응답 {len(got)} · 빠짐 {missing})")
+    return sorted(got.items()), changed
+
+
 # ── 작업 단위 ──────────────────────────────────────────────
 
 def job_kr_etf(code, end):
@@ -156,12 +185,11 @@ def job_kr_etf(code, end):
     mpath = f"{ROOT}/kr_etf/{code}.csv"
     if SKIP_FRESH and fresh_today(dpath) and not FULL:
         return code, "skip", 0
-    start = start_for(dpath, 2)
-    rows = candles(DOM.format(code, "day", start, end))
-    if not rows:
+    daily, changed = fetch_adjusted(dpath, lambda start: [
+        (f"{d[:4]}-{d[4:6]}-{d[6:]}", fmt(c))
+        for d, c in candles(DOM.format(code, "day", start, end))])
+    if daily is None:
         return code, "empty", 0
-    daily = merge(read_rows(dpath),
-                  [(f"{d[:4]}-{d[4:6]}-{d[6:]}", fmt(c)) for d, c in rows])
     write_rows(dpath, ["날짜", "종가"], daily)
     # 월봉은 일봉 전체에서 다시 만든다 — 그 달 마지막 거래일 종가.
     # ★ 월봉 파일에는 '끝난 달'만 둔다. 이번 달 값은 계산기가 실시간 시세(etf_prices.csv)로 붙인다.
@@ -171,22 +199,28 @@ def job_kr_etf(code, end):
         if d[:7] < CUR:
             month[d[:7]] = c
     write_rows(mpath, ["월", "종가"], sorted(month.items()))
-    return code, "ok", len(daily)
+    return code, "rebase" if changed else "ok", len(daily)
 
 
 def job_monthly(kind, code, rc, end):
     path = f"{ROOT}/{kind}/{safe(code)}.csv"
     if SKIP_FRESH and fresh_today(path) and not FULL:
         return code, "skip", 0
-    start = start_for(path, 2)
     base = DOM if kind == "kr_stock" else FOR
-    rows = candles(base.format(rc, "month", start, end))
-    if not rows:
+
+    def fetch(start):
+        return [(f"{d[:4]}-{d[4:6]}", fmt(c)) for d, c in candles(base.format(rc, "month", start, end))]
+
+    if kind == "kr_stock":
+        rows, changed = fetch_adjusted(path, fetch)
+    else:                                         # us 파일은 야후가 주 출처라 네이버 값으로 바꾸지 않는다
+        new = fetch(start_for(path, 2))
+        rows, changed = (merge(read_rows(path), new) if new else None), False
+    if rows is None:
         return code, "empty", 0
-    merged = [r for r in merge(read_rows(path), [(f"{d[:4]}-{d[4:6]}", fmt(c)) for d, c in rows])
-              if r[0] < CUR]                      # 끝난 달만 (이번 달은 실시간 시세로)
+    merged = [r for r in rows if r[0] < CUR]      # 끝난 달만 (이번 달은 실시간 시세로)
     write_if_changed(path, ["월", "종가"], merged)
-    return code, "ok", len(merged)
+    return code, "rebase" if changed else "ok", len(merged)
 
 
 def safe(t):
@@ -229,7 +263,7 @@ def main():
         todo = todo[:LIMIT]
     print(f"{kind}: 전체 {len(items)} · 이번 {len(todo)}", file=sys.stderr)
 
-    stat = {"ok": 0, "empty": 0, "fail": 0, "skip": 0}
+    stat = {"ok": 0, "rebase": 0, "empty": 0, "fail": 0, "skip": 0}
     empties, fails = [], []
     t0 = time.time()
 
@@ -261,7 +295,7 @@ def main():
     if fails:
         print(f"  실패 {len(fails)}: {' '.join(fails[:30])}", file=sys.stderr)
     # 절반 넘게 실패하면 네이버 쪽 이상으로 보고 실패 처리 (깨진 이력 배포 방지)
-    done = stat["ok"] + stat["empty"] + stat["fail"]
+    done = stat["ok"] + stat["rebase"] + stat["empty"] + stat["fail"]
     if done and stat["fail"] > done * 0.5:
         sys.exit(1)
 
