@@ -14,9 +14,9 @@
   국내 api.stock.naver.com/chart/domestic/item/{코드}/{day|month}?startDateTime=&endDateTime=
   미국 api.stock.naver.com/chart/foreign/item/{reutersCode}/{day|month}?…
 
-★ 가격은 액면분할·병합만 보정된 값이다(삼성전자 2018 50:1, SCHD 2024 3:1 실측 확인).
-  배당·분배금은 반영되지 않으므로 총수익률은 분배금 이력(build_dividend_history.py)과
-  합쳐 계산해야 한다.
+★ 국내 ETF(kr_etf)는 네이버가 분배금까지 소급 보정한 값이다 — 분배금을 또 더하면 이중 계산.
+★ 국내 주식·미국은 액면분할·병합만 보정된 값이다(삼성전자 2018 50:1, SCHD 2024 3:1 실측 확인).
+  배당은 반영되지 않으므로 총수익률은 배당 이력(build_dividend_history.py)과 합쳐 계산해야 한다.
 ★ 월봉의 '월' 은 그 달 마지막 거래일 종가다. 이번 달 행은 장중 값이라 다음 실행 때 덮인다.
 
 이어받기
@@ -151,6 +151,10 @@ def start_for(path, months_back):
     return f"{y:04d}{m:02d}01"
 
 
+class ShortResponse(ValueError):
+    """전 기간 응답이 저장본보다 짧다 — 파일을 못 바꿔 옛 기준이 남으므로 실행을 실패로 표시한다."""
+
+
 def rebased(old, new):
     """겹치는 키(날짜/월) 중 값이 하나라도 다르면 True. 저장본 마지막 행은 장중 값일 수 있어 뺀다."""
     prev = {r[0]: r[1] for r in old[:-1]}
@@ -160,7 +164,7 @@ def rebased(old, new):
 def fetch_adjusted(path, fetch):
     """네이버 국내 가격(소급 보정되는 값)용. fetch(시작일) → [(키, 종가)]
     → (저장할 행, 보정이 바뀌어 전체를 다시 받았는지). 빈 응답이면 (None, False).
-    전체 응답이 저장본보다 짧으면 예외 — 파일을 그대로 두고 다음 실행 때 다시 시도한다."""
+    전체 응답이 저장본보다 짧으면 ShortResponse — 파일을 그대로 두고 다음 실행 때 다시 시도한다."""
     old = read_rows(path)
     start = start_for(path, 2)
     new = fetch(start)
@@ -173,8 +177,11 @@ def fetch_adjusted(path, fetch):
         new, changed = fetch(EARLIEST), True
     got = dict(new)
     missing = sum(r[0] not in got for r in old[:-1])
-    if old and (not got or min(got) > old[0][0] or missing > len(old) // 100):
-        raise ValueError(f"전체 응답이 저장본보다 짧음 (저장 {len(old)} · 응답 {len(got)} · 빠짐 {missing})")
+    allowed = min(max(len(old) // 100, 1), 10)    # 네이버가 옛 행 몇 개를 지우는 정도만 받아들인다
+    if old and (not got or missing > allowed or (len(old) > 1 and max(got) < old[-2][0])):
+        raise ShortResponse(f"{path}: 저장 {len(old)} · 응답 {len(got)} · 빠짐 {missing}")
+    if missing:
+        print(f"  {path}: 전 기간 응답에 없는 옛 행 {missing}개 제거", file=sys.stderr)
     return sorted(got.items()), changed
 
 
@@ -294,9 +301,10 @@ def main():
         print(f"  빈 응답 {len(empties)}: {' '.join(empties[:30])}", file=sys.stderr)
     if fails:
         print(f"  실패 {len(fails)}: {' '.join(fails[:30])}", file=sys.stderr)
-    # 절반 넘게 실패하면 네이버 쪽 이상으로 보고 실패 처리 (깨진 이력 배포 방지)
+        print(f"::warning::{kind} 가격 수집 실패 {len(fails)}종: {' '.join(fails[:30])}")  # Actions 실행 요약에 뜬다
+    # 절반 넘게 실패(네이버 쪽 이상)하거나, 짧은 응답으로 못 바꾼 종목이 있으면 실패 처리
     done = stat["ok"] + stat["rebase"] + stat["empty"] + stat["fail"]
-    if done and stat["fail"] > done * 0.5:
+    if (done and stat["fail"] > done * 0.5) or any(f.endswith(":ShortResponse") for f in fails):
         sys.exit(1)
 
 
