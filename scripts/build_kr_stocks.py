@@ -95,8 +95,10 @@ def load_kind():
         i_code = header.index("종목코드")
         i_ind = header.index("업종")
     except ValueError:
-        print(f"KIND 헤더가 예상과 다릅니다: {header}", file=sys.stderr)
-        sys.exit(1)
+        # KIND 장애 때는 200 응답으로 오류 안내 페이지(error.html)가 온다(2026-12-12).
+        # 양식이 정말 바뀐 경우에도 여기로 오므로 Actions 화면에 경고를 남긴다.
+        print("::warning::KIND 상장법인목록 대신 다른 페이지가 왔습니다. 지난 목록으로 진행합니다.")
+        return load_previous()
 
     out, seen = [], set()
     for r in rows[1:]:
