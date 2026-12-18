@@ -1,0 +1,21 @@
+name: 세이브로 접속 점검
+
+# 수동 실행 전용. 세이브로에 요청 1번만 보내 GitHub 러너가 막혔는지 본다(2026-12-19).
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: 요청 1회
+        run: |
+          code=$(curl -s -m 30 -o body.txt -w '%{http_code}' -X POST \
+            -H 'Content-Type: application/xml; charset=UTF-8' -A 'Mozilla/5.0' \
+            -H 'Referer: https://seibro.or.kr/websquare/control.jsp' \
+            --data "<reqParam action='exerInfoDtramtPayStatPlist' task='ksd.safe.bip.cnts.etf.process.EtfExerInfoPTask'><MENU_NO value='179'/><CMM_BTN_ABBR_NM value='조회'/><W2XPATH value='/IPORTAL/user/etf/BIP_CNTS06030V.xml'/><etf_sort_level_cd value=''/><etf_big_sort_cd value=''/><etf_sort_cd value=''/><isin value=''/><mngco_custno value=''/><RGT_RSN_DTAIL_SORT_CD value=''/><START_PAGE value='1'/><END_PAGE value='30'/><fromRGT_STD_DT value='20261201'/><toRGT_STD_DT value='20261219'/></reqParam>" \
+            https://seibro.or.kr/websquare/engine/proworks/callServletService.jsp)
+          echo "HTTP $code, $(wc -c < body.txt) bytes"
+          echo "runner IP: $(curl -s -m 10 https://api.ipify.org)"
+          if grep -q '<result>' body.txt; then echo "RESULT: 정상 응답 (데이터 있음)"; else echo "RESULT: 데이터 없음"; sed -e 's/<style.*<\/style>//' body.txt | tr -d '\r' | sed 's/<[^>]*>//g' | grep -v '^\s*$' | head -30; fi

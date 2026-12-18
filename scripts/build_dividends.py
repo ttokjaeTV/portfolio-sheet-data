@@ -113,6 +113,49 @@ def norm_date(v):
     return f"{int(p[0]):04d}-{int(p[1]):02d}-{int(p[2]):02d}"
 
 
+# ★ 세이브로 호출 줄이기 (2026-12-19). 예전에는 실행마다 760일치를 처음부터 받았다
+#   (ETF 약 200회 + 주식 약 240회 요청). 이제는 마지막으로 받은 날짜 45일 전부터만 받고
+#   나머지는 .cache 의 저장본을 쓴다. 저장본이 없거나 28일이 넘었으면 전체를 다시 받는다.
+#   FULL_REFRESH=1 로 강제 전체 갱신.
+INCR_OVERLAP_DAYS = 45
+CACHE_MAX_AGE_DAYS = 28
+
+
+def seibro_incremental(fetch, name, today):
+    """fetch(frm, to) 를 증분으로 호출해 전체 레코드를 돌려준다."""
+    full_frm = (today - timedelta(days=LOOKBACK_DAYS)).strftime("%Y%m%d")
+    to = today.strftime("%Y%m%d")
+    path = os.path.join(".cache", f"seibro_{name}.json")
+    old, frm = [], full_frm
+    if os.environ.get("FULL_REFRESH") != "1" and os.path.isfile(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                c = json.load(f)
+            age = (datetime.strptime(to, "%Y%m%d") - datetime.strptime(c["full_at"], "%Y%m%d")).days
+            if age <= CACHE_MAX_AGE_DAYS and c.get("recs"):
+                old = [r for r in c["recs"] if r["date"] >= full_frm]
+                frm = max(full_frm, (datetime.strptime(max(r["date"] for r in old), "%Y%m%d")
+                                     - timedelta(days=INCR_OVERLAP_DAYS)).strftime("%Y%m%d"))
+        except Exception as e:
+            print(f"  세이브로 저장본({name}) 읽기 실패, 전체 갱신: {e}", file=sys.stderr)
+            old, frm = [], full_frm
+    full = frm == full_frm
+    new = fetch(frm, to)
+    if not new:
+        return []          # 호출 실패로 보고 저장본은 건드리지 않는다
+    merged = {(r["code"], r["date"]): r for r in old if r["date"] < frm}
+    for r in new:
+        merged[(r["code"], r["date"])] = r
+    recs = sorted(merged.values(), key=lambda r: (r["date"], r["code"]), reverse=True)
+    os.makedirs(".cache", exist_ok=True)
+    full_at = to if full else (c.get("full_at") if old else to)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"full_at": full_at, "recs": recs}, f, ensure_ascii=False)
+    print(f"  세이브로({name}) {'전체' if full else '증분 ' + frm + '~'} {len(new)}건 받음"
+          f" → 합계 {len(recs)}건", file=sys.stderr)
+    return recs
+
+
 def seibro(frm, to):
     """세이브로 분배금 지급현황 → [{code, date, amt, name, amc}, ...]
 
@@ -313,7 +356,7 @@ def seibro_stock(frm, to):
 def build_stocks_seibro(today, krx):
     """세이브로 회차별 배당 → {코드: 행}. 배당수익률은 KRX 값이 있으면 쓴다."""
     frm = (today - timedelta(days=LOOKBACK_DAYS)).strftime("%Y%m%d")
-    recs = seibro_stock(frm, today.strftime("%Y%m%d"))
+    recs = seibro_incremental(seibro_stock, "stock", today)
     print(f"  세이브로(주식) {len(recs)}건 · 종목 {len({r['code'] for r in recs})}개",
           file=sys.stderr)
     if not recs:
@@ -522,7 +565,7 @@ def build_etf(today):
     """세이브로 분배금(전 종목) + 과표 소스 전부(etf_tax_base 954종 + 트래커) → {코드: 행}."""
     frm = (today - timedelta(days=LOOKBACK_DAYS)).strftime("%Y%m%d")
     to = today.strftime("%Y%m%d")
-    recs = seibro(frm, to)
+    recs = seibro_incremental(seibro, "etf", today)
     print(f"  세이브로 {len(recs)}건 · 종목 {len({r['code'] for r in recs})}개", file=sys.stderr)
     append_history(recs)
     taxmap = tracker_tax(today)
