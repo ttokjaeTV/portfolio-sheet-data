@@ -141,6 +141,8 @@ def seibro(frm, to):
             break
         rows = re.findall(r"<result>(.*?)</result>", body, re.S)
         if not rows:
+            if off == 1:   # 첫 페이지부터 비면 원인을 로그에 남긴다(2026-12-18 러너에서만 빈 응답)
+                print(f"  세이브로 빈 응답(off=1, {len(body)}자): {body[:300]!r}", file=sys.stderr)
             break
         fresh = 0
         for blk in rows:
