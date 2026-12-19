@@ -1,5 +1,4 @@
 구분,종목코드,월,유형,값
-kr_etf,0122W0,2026-11,dist_big,51356.9/51355
 kr_stock,000020,1990-03,jump,0.103
 kr_stock,000050,1990-03,jump,0.052
 kr_stock,000240,1990-03,jump,0.193
@@ -783,10 +782,10 @@ kr_stock,472850,2026-01,split_raw,1.780175:1 가격0.577배
 kr_stock,476830,2026-06,split_raw,2:1 가격0.650배
 kr_stock,900100,2015-09,jump,5.378
 kr_stock,950160,2026-07,jump,0.139
+us,AASE,2013-05,jump,5.294
 us,ABAT,2020-12,jump,5.490
 us,ABOS,2026-10,jump,0.095
 us,ABTC,2025-05,jump,5.085
-us,ABTS,2025-03,jump,7.236
 us,ABTS,2026-11,jump,0.099
 us,ABVC,2011-02,jump,0.175
 us,ABVC,2011-04,jump,5.714
@@ -881,9 +880,7 @@ us,AVTX,2023-06,jump,0.124
 us,AXG,2026-09,jump,0.056
 us,AXG,2026-10,jump,0.078
 us,AXNX,2025-11,jump,0.114
-us,AYTU,2015-06,jump,0.076
-us,AYTU,2015-08,jump,12.500
-us,AZI,2026-02,jump,0.136
+us,AZI,2026-02,jump,0.137
 us,AZIO,2026-01,jump,5.320
 us,BBGI,2026-04,jump,6.662
 us,BCDA,1999-07,jump,5.538
@@ -913,7 +910,10 @@ us,BRNX,2026-10,jump,0.196
 us,BRTX,2019-12,jump,0.119
 us,BRTX,2020-08,jump,171.500
 us,BRZU,2020-03,jump,0.078
+us,BSCQ,2016-09,gap,106/123
 us,BSEM,2015-11,jump,5.538
+us,BSJQ,2018-08,gap,83/100
+us,BSMQ,2019-09,gap,70/87
 us,BTCS,2013-05,jump,0.111
 us,BTCS,2016-06,jump,0.114
 us,BTCS,2016-07,jump,0.167
@@ -954,7 +954,6 @@ us,CHR,2020-02,jump,0.162
 us,CHR,2025-10,jump,0.176
 us,CHRD,2020-11,jump,310.909
 us,CHSN,2025-01,jump,0.105
-us,CHSN,2026-01,jump,96.818
 us,CHSN,2026-04,jump,0.010
 us,CHSN,2026-11,jump,0.054
 us,CIA,1988-12,jump,0.089
@@ -984,10 +983,8 @@ us,CODA,2003-10,jump,10.000
 us,CODA,2012-03,jump,33.600
 us,CODX,2026-05,jump,5.503
 us,COGT,2020-07,jump,5.848
-us,COOT,2024-03,jump,0.194
 us,COSM,2022-11,jump,7.000
 us,COSM,2022-12,jump,7.664
-us,COZX,2026-01,jump,11.793
 us,CPOP,2021-07,jump,0.188
 us,CPSS,1998-08,jump,0.193
 us,CRBP,2020-09,jump,0.194
@@ -1085,7 +1082,6 @@ us,FAMI,2026-06,jump,0.178
 us,FCDH,2023-10,jump,0.191
 us,FCEL,2019-06,jump,0.151
 us,FCEL,2020-11,jump,5.100
-us,FCHL,2026-01,jump,225.974
 us,FCHL,2026-04,jump,0.051
 us,FCHL,2026-11,jump,0.011
 us,FCUV,2017-09,flicker,0.167
@@ -1175,6 +1171,7 @@ us,HCAI,2026-09,jump,0.114
 us,HCTI,2021-09,gap,57/62
 us,HCTI,2025-04,flicker,0.051
 us,HCTI,2026-10,jump,0.068
+us,HDLB,2019-10,gap,69/86
 us,HIT,2025-03,jump,0.094
 us,HIVE,2017-09,jump,13.250
 us,HLSQ,2019-03,gap,85/92
@@ -1391,6 +1388,7 @@ us,NDRA,2024-08,jump,0.097
 us,NEGG,2020-01,flicker,8.559
 us,NEON,2025-09,jump,0.146
 us,NEPH,2009-05,jump,9.600
+us,NERD,2019-06,gap,73/90
 us,NEXM,2010-07,jump,0.167
 us,NEXR,2024-11,jump,8.116
 us,NEXR,2026-10,jump,0.188
@@ -1488,6 +1486,7 @@ us,PCRX,2011-02,gap,174/189
 us,PDSB,2018-03,jump,0.078
 us,PED,2018-06,jump,7.418
 us,PETZ,2022-01,jump,0.124
+us,PFFL,2018-09,gap,82/99
 us,PFSA,2026-02,jump,0.149
 us,PGY,2022-07,jump,5.938
 us,PGY,2022-09,jump,0.152
@@ -1537,7 +1536,6 @@ us,PYPD,2022-09,jump,0.194
 us,QH,2022-08,jump,0.099
 us,QH,2025-07,jump,0.096
 us,QH,2025-10,jump,0.148
-us,QH,2026-01,flicker,29.300
 us,QH,2026-02,jump,0.147
 us,QTEX,2026-05,jump,6.930
 us,QTI,2024-03,jump,0.095
@@ -1598,7 +1596,7 @@ us,RPGL,2026-05,jump,0.128
 us,RPGL,2026-06,jump,0.199
 us,RTB,2018-07,jump,6.000
 us,RUBI,2026-02,jump,0.144
-us,RUBI,2026-05,jump,0.166
+us,RUBI,2026-05,jump,0.165
 us,RUBI,2026-10,jump,0.114
 us,RVSN,2024-01,flicker,9.777
 us,RVSN,2024-02,jump,0.192
@@ -1640,6 +1638,7 @@ us,SLXN,2024-08,jump,0.122
 us,SLXN,2024-11,jump,9.458
 us,SLXN,2026-08,jump,0.197
 us,SM,2020-03,flicker,0.186
+us,SMHB,2018-11,gap,80/97
 us,SMJF,2026-08,jump,0.187
 us,SMMT,2018-06,jump,0.184
 us,SMMT,2022-12,jump,5.312
@@ -1739,6 +1738,7 @@ us,TOPS,2017-06,jump,0.087
 us,TOPS,2017-08,jump,0.073
 us,TPST,2023-10,jump,13.443
 us,TRON,2025-06,jump,13.478
+us,TSGB,2026-10,jump,0.148
 us,TVGN,2024-10,jump,6.875
 us,TVRD,2025-10,jump,0.119
 us,TXMD,2009-07,flicker,8.824
@@ -1793,6 +1793,7 @@ us,WBUY,2023-12,jump,0.087
 us,WBX,2025-07,jump,16.258
 us,WCT,2025-03,jump,0.064
 us,WCT,2026-10,jump,0.037
+us,WEED,2022-04,gap,39/56
 us,WETO,2026-07,jump,0.103
 us,WETO,2026-09,jump,0.184
 us,WFF,2026-10,jump,0.022
@@ -1858,7 +1859,9 @@ us,ZDAI,2024-11,jump,0.166
 us,ZEPP,2025-07,jump,5.060
 us,ZJYL,2023-12,jump,10.310
 us,ZKIN,2025-01,jump,5.300
-us,ZNB,2024-10,jump,0.147
+us,ZNB,2001-07,gap,223/305
+us,ZNB,2024-10,jump,0.151
 us,ZNB,2025-08,jump,0.074
 us,ZNB,2026-03,jump,0.076
+us,ZYMX,2024-09,jump,0.089
 us,ZYN,2026-11,jump,0.053
