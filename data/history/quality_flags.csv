@@ -123,6 +123,7 @@ kr_stock,001780,2007-06,jump,35.208
 kr_stock,001800,1990-03,jump,0.033
 kr_stock,002290,1999-06,jump,6.000
 kr_stock,002410,1990-03,jump,18.011
+kr_stock,002410,2026-12,jump,0.015
 kr_stock,002450,1990-03,jump,9.559
 kr_stock,002630,1990-03,flicker,6.156
 kr_stock,002630,1990-04,jump,0.127
@@ -353,6 +354,24 @@ kr_stock,006280,1990-03,jump,12.425
 kr_stock,006340,1990-03,jump,0.049
 kr_stock,006345,1990-03,jump,0.026
 kr_stock,006345,1998-11,jump,5.167
+kr_stock,006490,1990-06,flicker,0.187
+kr_stock,006490,1990-09,flicker,0.184
+kr_stock,006490,1990-10,jump,5.585
+kr_stock,006490,1991-08,flicker,0.171
+kr_stock,006490,1992-03,jump,6.271
+kr_stock,006490,1992-11,jump,5.300
+kr_stock,006490,1993-03,jump,5.347
+kr_stock,006490,1993-11,jump,6.181
+kr_stock,006490,1994-04,flicker,0.193
+kr_stock,006490,1995-01,flicker,0.197
+kr_stock,006490,1995-02,jump,5.795
+kr_stock,006490,1996-04,jump,6.710
+kr_stock,006490,1996-06,flicker,0.169
+kr_stock,006490,1996-07,flicker,7.192
+kr_stock,006490,1997-05,flicker,0.123
+kr_stock,006490,1997-11,jump,0.101
+kr_stock,006490,1998-03,jump,5.468
+kr_stock,006490,1998-11,jump,5.154
 kr_stock,006730,1999-05,jump,5.825
 kr_stock,006740,1996-09,jump,7.094
 kr_stock,006740,1996-11,flicker,0.199
@@ -532,38 +551,31 @@ kr_stock,011930,1999-04,jump,0.151
 kr_stock,012170,2025-03,jump,16.217
 kr_stock,012170,2026-08,split_raw,1:5 가격4.823배
 kr_stock,012210,2025-04,split_raw,1:2 가격1.995배
-kr_stock,012280,1990-03,flicker,0.185
-kr_stock,012280,1990-06,flicker,0.188
-kr_stock,012280,1990-09,flicker,0.155
-kr_stock,012280,1990-10,jump,5.384
-kr_stock,012280,1991-03,flicker,0.198
-kr_stock,012280,1991-04,jump,5.598
-kr_stock,012280,1991-06,flicker,0.179
-kr_stock,012280,1991-07,flicker,5.152
-kr_stock,012280,1991-08,flicker,0.176
-kr_stock,012280,1991-11,flicker,0.193
-kr_stock,012280,1991-12,jump,5.249
-kr_stock,012280,1992-02,flicker,0.197
-kr_stock,012280,1992-10,flicker,0.188
-kr_stock,012280,1993-07,flicker,0.194
-kr_stock,012280,1994-04,flicker,0.183
-kr_stock,012280,1994-05,jump,5.422
-kr_stock,012280,1995-01,flicker,0.174
-kr_stock,012280,1995-04,flicker,0.183
-kr_stock,012280,1995-05,jump,5.489
-kr_stock,012280,1995-09,flicker,0.186
-kr_stock,012280,1995-10,jump,5.214
-kr_stock,012280,1996-03,flicker,0.183
-kr_stock,012280,1996-04,jump,6.023
-kr_stock,012280,1996-07,flicker,6.524
-kr_stock,012280,1996-09,jump,6.089
-kr_stock,012280,1997-05,flicker,0.191
-kr_stock,012280,1997-08,flicker,0.170
-kr_stock,012280,1997-11,jump,0.128
-kr_stock,012280,1998-03,jump,5.479
-kr_stock,012280,1998-05,flicker,0.132
-kr_stock,012280,1998-06,jump,6.460
-kr_stock,012280,1998-11,jump,5.837
+kr_stock,012280,1990-03,flicker,0.194
+kr_stock,012280,1990-06,flicker,0.197
+kr_stock,012280,1990-09,flicker,0.162
+kr_stock,012280,1990-10,jump,5.135
+kr_stock,012280,1991-04,jump,5.338
+kr_stock,012280,1991-06,flicker,0.187
+kr_stock,012280,1991-08,flicker,0.184
+kr_stock,012280,1991-12,jump,5.005
+kr_stock,012280,1992-10,flicker,0.197
+kr_stock,012280,1994-04,flicker,0.192
+kr_stock,012280,1994-05,jump,5.170
+kr_stock,012280,1995-01,flicker,0.183
+kr_stock,012280,1995-04,flicker,0.192
+kr_stock,012280,1995-05,jump,5.234
+kr_stock,012280,1995-09,flicker,0.195
+kr_stock,012280,1996-03,flicker,0.192
+kr_stock,012280,1996-04,jump,5.744
+kr_stock,012280,1996-07,flicker,6.221
+kr_stock,012280,1996-09,jump,5.807
+kr_stock,012280,1997-08,flicker,0.178
+kr_stock,012280,1997-11,jump,0.134
+kr_stock,012280,1998-03,jump,5.224
+kr_stock,012280,1998-05,flicker,0.138
+kr_stock,012280,1998-06,jump,6.153
+kr_stock,012280,1998-11,jump,5.563
 kr_stock,012690,1990-03,jump,61.308
 kr_stock,012700,2000-02,jump,9.511
 kr_stock,012700,2001-01,jump,8.065
@@ -573,7 +585,6 @@ kr_stock,012800,1990-03,jump,0.045
 kr_stock,013360,1990-03,jump,42.572
 kr_stock,013700,1990-03,jump,0.073
 kr_stock,013720,1999-05,jump,8.218
-kr_stock,014130,1990-03,jump,0.087
 kr_stock,014160,1990-06,flicker,0.183
 kr_stock,014160,1991-03,flicker,0.195
 kr_stock,014160,1991-06,flicker,0.184
@@ -654,9 +665,8 @@ kr_stock,019660,1999-01,jump,7.370
 kr_stock,019660,2005-05,jump,0.179
 kr_stock,020120,2003-06,jump,6.387
 kr_stock,020180,1999-01,jump,5.236
-kr_stock,021040,1998-11,jump,6.766
+kr_stock,021040,1998-11,jump,13.532
 kr_stock,021040,1999-06,jump,6.249
-kr_stock,021045,2024-09,split_raw,2:1 가격0.499배
 kr_stock,021880,2015-12,split_raw,2:1 가격0.450배
 kr_stock,022220,2002-11,jump,0.057
 kr_stock,022220,2006-04,jump,24.924
@@ -668,7 +678,7 @@ kr_stock,024060,2008-10,split_raw,3.06122:1 가격0.461배
 kr_stock,024830,1999-06,jump,5.146
 kr_stock,024830,1999-10,jump,5.728
 kr_stock,024840,1999-06,jump,5.531
-kr_stock,024850,2001-01,jump,0.169
+kr_stock,024850,2001-01,jump,0.161
 kr_stock,025620,2002-01,split_raw,1:10 가격3.880배
 kr_stock,025950,1999-06,jump,5.786
 kr_stock,026940,2008-10,split_raw,2:1 가격0.341배
@@ -690,7 +700,7 @@ kr_stock,035290,2026-09,jump,0.153
 kr_stock,035510,2006-05,jump,0.113
 kr_stock,035720,1999-12,jump,8.020
 kr_stock,036170,2007-09,split_raw,1.81:1 가격0.521배
-kr_stock,036220,2007-06,gap,141/234
+kr_stock,036220,2007-06,gap,142/235
 kr_stock,036220,2024-03,jump,5.706
 kr_stock,036530,2000-06,jump,0.160
 kr_stock,036530,2000-06,split_raw,10:1 가격0.160배
@@ -729,7 +739,7 @@ kr_stock,101140,2008-09,jump,0.130
 kr_stock,101140,2008-09,split_raw,10:1 가격0.130배
 kr_stock,101140,2008-10,jump,0.198
 kr_stock,101670,2022-09,jump,5.418
-kr_stock,101970,2012-07,gap,54/173
+kr_stock,101970,2012-07,gap,55/174
 kr_stock,101970,2025-03,jump,23.205
 kr_stock,110790,2023-10,split_raw,2:1 가격0.466배
 kr_stock,120030,2010-03,jump,8.770
@@ -745,7 +755,7 @@ kr_stock,187660,2026-02,jump,5.524
 kr_stock,191600,2020-03,jump,0.196
 kr_stock,192410,2018-09,jump,0.069
 kr_stock,192410,2026-03,split_raw,1:2 가격2.034배
-kr_stock,198940,2014-08,gap,78/148
+kr_stock,198940,2014-08,gap,79/149
 kr_stock,198940,2026-05,split_raw,1:2 가격1.452배
 kr_stock,205100,2023-10,split_raw,2:1 가격0.696배
 kr_stock,221800,2023-02,split_raw,4:1 가격0.228배
@@ -783,10 +793,12 @@ kr_stock,476830,2026-06,split_raw,2:1 가격0.650배
 kr_stock,900100,2015-09,jump,5.378
 kr_stock,950160,2026-07,jump,0.139
 us,AASE,2013-05,jump,5.294
+us,AATD,2026-12,jump,0.179
 us,ABAT,2020-12,jump,5.490
 us,ABOS,2026-10,jump,0.095
 us,ABTC,2025-05,jump,5.085
 us,ABTS,2026-11,jump,0.099
+us,ABTS,2026-12,jump,0.148
 us,ABVC,2011-02,jump,0.175
 us,ABVC,2011-04,jump,5.714
 us,ABVC,2011-08,flicker,6.375
@@ -828,6 +840,7 @@ us,AIXI,2026-04,jump,8.325
 us,AIXI,2026-06,jump,0.152
 us,AKAN,2022-05,jump,0.115
 us,AKAN,2026-04,jump,15.572
+us,AKAN,2026-12,jump,0.162
 us,AKTX,2015-02,jump,0.155
 us,ALDFU,2024-09,gap,24/26
 us,ALP,2018-01,jump,0.118
@@ -835,6 +848,7 @@ us,ALP,2019-11,flicker,0.008
 us,ALP,2019-12,jump,94.000
 us,AMC,2021-01,jump,6.255
 us,AMLX,2024-03,jump,0.151
+us,AMOD,2026-12,jump,0.185
 us,AMPG,2024-12,jump,5.474
 us,AMPY,2016-10,jump,156.250
 us,AMPY,2020-03,jump,0.136
@@ -875,12 +889,15 @@ us,ATXG,2019-03,jump,0.051
 us,ATXG,2022-08,flicker,87.539
 us,ATXG,2022-09,jump,0.004
 us,ATYR,2025-09,jump,0.134
+us,AUUD,2026-12,jump,0.195
 us,AVAT,2026-06,jump,0.047
 us,AVTX,2023-06,jump,0.124
 us,AXG,2026-09,jump,0.056
 us,AXG,2026-10,jump,0.078
+us,AXG,2026-12,jump,0.075
 us,AXNX,2025-11,jump,0.114
 us,AZI,2026-02,jump,0.136
+us,AZI,2026-12,jump,0.172
 us,AZIO,2026-01,jump,5.320
 us,BBGI,2026-04,jump,6.662
 us,BCDA,1999-07,jump,5.538
@@ -896,6 +913,7 @@ us,BETR,2023-08,jump,0.020
 us,BEZ,2026-04,jump,0.122
 us,BFLR,2020-06,jump,6.778
 us,BFLR,2026-11,jump,0.142
+us,BGL,2026-12,jump,0.038
 us,BIPC,2020-03,gap,74/80
 us,BIYA,2025-06,jump,0.150
 us,BJDX,2024-06,jump,0.165
@@ -925,6 +943,7 @@ us,BTDL,2026-11,jump,0.193
 us,BWMN,2021-04,gap,62/67
 us,BYAH,2025-07,jump,0.021
 us,CALC,2026-01,jump,0.137
+us,CAN,2026-12,jump,13.659
 us,CAPNR,2011-05,jump,0.009
 us,CAPR,2020-04,jump,5.833
 us,CAPR,2025-12,jump,5.394
@@ -944,6 +963,7 @@ us,CDLR,2026-11,jump,0.195
 us,CDT,2026-09,jump,0.032
 us,CDT,2026-10,jump,0.050
 us,CDT,2026-11,jump,0.137
+us,CDT,2026-12,jump,0.021
 us,CELZ,2016-04,jump,45.455
 us,CELZ,2020-12,jump,17.375
 us,CENN,2021-01,jump,8.594
@@ -973,6 +993,7 @@ us,CLRB,2010-02,jump,0.123
 us,CLRB,2024-12,jump,0.195
 us,CMCT,2026-03,jump,0.029
 us,CMND,2025-11,jump,0.195
+us,CNEY,2026-12,jump,5.594
 us,CNSP,2024-01,jump,0.195
 us,CNSP,2024-06,jump,0.146
 us,CNTX,2026-06,jump,0.194
@@ -1024,8 +1045,9 @@ us,DFTX,2019-07,flicker,0.167
 us,DFTX,2020-03,jump,11.200
 us,DGXX,2021-02,jump,5.909
 us,DGXX,2023-01,jump,5.389
-us,DHCNL,2026-04,gap,3/8
+us,DHCNL,2026-04,gap,4/9
 us,DJT,2021-10,jump,6.809
+us,DJTU,2026-12,jump,0.150
 us,DKI,2025-09,jump,0.164
 us,DKI,2026-05,jump,11.132
 us,DKI,2026-10,jump,0.019
@@ -1056,6 +1078,7 @@ us,EJH,2024-01,jump,0.123
 us,EJH,2024-08,jump,0.065
 us,EJH,2025-05,jump,0.181
 us,EJH,2026-03,jump,0.126
+us,EJH,2026-12,jump,0.129
 us,ELAB,2024-11,jump,0.174
 us,ELME,2026-01,jump,0.126
 us,ELPW,2024-11,jump,0.177
@@ -1069,6 +1092,7 @@ us,ENGS,2025-11,jump,0.130
 us,ENGS,2026-11,jump,0.059
 us,ENGY,2024-08,jump,0.133
 us,ENLT,2023-02,jump,6.258
+us,ENLV,2026-12,jump,0.169
 us,ENVB,2025-01,jump,0.026
 us,EOSU,2026-02,jump,0.077
 us,EPM,2002-04,jump,0.032
@@ -1083,6 +1107,7 @@ us,EZGO,2023-09,jump,0.058
 us,EZGO,2026-05,jump,0.007
 us,EZRA,2021-02,gap,64/69
 us,FAMI,2026-06,jump,0.178
+us,FBLG,2026-12,jump,0.025
 us,FCDH,2023-10,jump,0.191
 us,FCEL,2019-06,jump,0.151
 us,FCEL,2020-11,jump,5.100
@@ -1098,6 +1123,7 @@ us,FFAI,2023-09,jump,0.177
 us,FFAI,2024-05,jump,13.250
 us,FFAI,2026-07,jump,0.171
 us,FFTT,2025-10,jump,0.077
+us,FFTT,2026-12,jump,0.078
 us,FGL,2026-08,jump,0.154
 us,FIEE,2023-11,jump,5.209
 us,FIEE,2024-10,jump,0.181
@@ -1111,6 +1137,7 @@ us,FMET,2022-03,gap,35/55
 us,FMFC,2025-10,jump,0.094
 us,FNGR,2017-07,gap,103/112
 us,FNGR,2020-05,jump,6.778
+us,FOFO,2026-12,jump,0.041
 us,FPRO,2021-02,gap,47/69
 us,FTEK,2020-11,jump,6.197
 us,FTFT,2016-07,jump,5.557
@@ -1145,6 +1172,7 @@ us,GM,2010-10,gap,177/193
 us,GME,2021-01,jump,17.251
 us,GMEX,2025-02,jump,0.068
 us,GMEX,2026-11,jump,0.128
+us,GMEX,2026-12,jump,0.159
 us,GMHS,2025-01,jump,0.151
 us,GMM,2024-11,jump,10.932
 us,GMM,2026-05,jump,0.108
@@ -1172,6 +1200,7 @@ us,HAO,2026-07,jump,0.144
 us,HAUS,2022-03,gap,52/56
 us,HCAI,2025-06,jump,0.127
 us,HCAI,2026-09,jump,0.114
+us,HCAI,2026-12,jump,0.002
 us,HCTI,2021-09,gap,57/62
 us,HCTI,2025-04,flicker,0.051
 us,HCTI,2026-10,jump,0.068
@@ -1191,6 +1220,7 @@ us,HUBC,2026-03,jump,0.067
 us,HUBC,2026-04,jump,0.166
 us,HUBC,2026-09,jump,0.054
 us,HUBC,2026-10,jump,0.114
+us,HUBC,2026-12,jump,0.060
 us,HUHU,2026-10,jump,0.078
 us,HURA,2016-05,jump,5.319
 us,HURA,2023-10,jump,0.189
@@ -1210,12 +1240,14 @@ us,IDCC,1999-12,jump,7.407
 us,IFRX,2019-06,jump,0.088
 us,IGC,2019-02,jump,6.622
 us,IHRT,2026-11,jump,0.189
+us,IMCC,2026-12,jump,0.174
 us,IMMP,2026-03,jump,0.125
 us,IMNN,2013-01,jump,0.184
 us,IMTE,2018-05,jump,7.702
 us,IMTE,2022-03,flicker,5.551
 us,IMTE,2022-04,jump,0.130
 us,IMUX,2018-09,jump,0.034
+us,IMUX,2026-12,jump,0.090
 us,INDP,2019-07,jump,0.110
 us,INDV,2014-12,gap,131/142
 us,INHD,2025-05,jump,0.193
@@ -1234,6 +1266,7 @@ us,IRLA,2021-10,jump,0.144
 us,IRLA,2026-01,jump,0.051
 us,ITGR,2000-08,gap,289/315
 us,ITOC,2025-07,jump,0.048
+us,IVA,2026-12,jump,0.183
 us,IVDA,2018-01,jump,0.200
 us,IVT,2021-08,flicker,0.102
 us,IVT,2021-09,jump,15.551
@@ -1250,6 +1283,7 @@ us,JDZG,2026-07,jump,0.120
 us,JDZG,2026-11,jump,0.090
 us,JEM,2025-09,jump,0.180
 us,JEM,2026-07,jump,0.104
+us,JEM,2026-12,jump,0.158
 us,JL,2024-02,jump,0.151
 us,JL,2024-12,jump,11.693
 us,JNUG,2020-03,jump,0.085
@@ -1259,6 +1293,7 @@ us,JWEL,2022-01,jump,0.152
 us,JXG,2016-01,jump,0.125
 us,JYD,2025-04,jump,0.028
 us,JYD,2026-05,jump,0.127
+us,JYD,2026-12,jump,0.112
 us,JZXN,2024-04,jump,0.116
 us,KALA,2022-12,jump,7.212
 us,KALA,2025-09,jump,0.136
@@ -1302,6 +1337,7 @@ us,LHSW,2026-09,jump,0.132
 us,LICN,2024-12,jump,0.095
 us,LICN,2025-03,jump,101.316
 us,LICN,2026-11,jump,0.024
+us,LITZ,2026-12,jump,0.110
 us,LIVE,2003-05,jump,5.263
 us,LNAI,2018-02,gap,96/104
 us,LNAI,2026-09,jump,0.112
@@ -1344,6 +1380,7 @@ us,MI,2021-03,jump,10.897
 us,MI,2026-03,jump,0.062
 us,MI,2026-05,jump,66.034
 us,MI,2026-10,jump,0.184
+us,MIRA,2026-12,jump,0.179
 us,MIST,2020-03,jump,0.097
 us,MITT,2020-03,jump,0.183
 us,MKDW,2026-09,jump,0.139
@@ -1371,6 +1408,7 @@ us,MSS,2023-12,jump,0.094
 us,MSTZ,2024-11,jump,0.199
 us,MTA,2016-04,jump,6.000
 us,MTC,2024-05,jump,0.128
+us,MTEK,2026-12,jump,9.023
 us,MTEN,2026-01,jump,0.012
 us,MTNB,2024-10,jump,0.175
 us,MTVA,2018-08,jump,0.191
@@ -1388,6 +1426,7 @@ us,NCI,2026-09,jump,0.099
 us,NCNA,2025-05,jump,0.059
 us,NCPL,2008-06,jump,0.167
 us,NCPL,2012-07,jump,6.667
+us,NCPL,2026-12,jump,0.192
 us,NCT,2026-09,jump,0.012
 us,NDRA,2024-08,jump,0.097
 us,NEGG,2020-01,flicker,8.559
@@ -1404,6 +1443,7 @@ us,NIVF,2024-04,jump,0.186
 us,NIVF,2026-09,jump,0.124
 us,NIVF,2026-10,jump,0.182
 us,NIVF,2026-11,jump,0.013
+us,NIVF,2026-12,jump,0.004
 us,NIXX,2015-03,flicker,25.806
 us,NIXX,2015-04,jump,0.013
 us,NIXX,2016-06,flicker,0.066
@@ -1438,6 +1478,7 @@ us,NXTT,2025-05,jump,6.609
 us,NXTT,2026-08,jump,0.118
 us,NXXT,2021-08,gap,58/63
 us,NYC,2023-01,jump,6.842
+us,OCCIN,2021-12,gap,44/61
 us,OCG,2025-12,jump,0.035
 us,OCG,2026-01,jump,0.079
 us,OCGN,2018-09,jump,0.187
@@ -1458,6 +1499,7 @@ us,OIO,2026-04,jump,0.194
 us,OM,2024-08,jump,0.149
 us,OMH,2025-03,jump,6.612
 us,OMSW,2025-03,jump,6.612
+us,OMSW,2026-12,jump,0.011
 us,ONCO,2022-04,jump,0.064
 us,ONCO,2026-05,jump,0.173
 us,ONEG,2025-11,jump,0.112
@@ -1467,12 +1509,14 @@ us,OPBK,2010-01,jump,7.475
 us,OPNW,2008-12,flicker,0.140
 us,OPNW,2015-06,jump,5.156
 us,OPNW,2026-10,jump,0.102
+us,OPTT,2026-12,jump,0.189
 us,OPXS,2012-01,jump,7.000
 us,ORBS,2025-09,jump,6.060
 us,ORMP,2023-01,jump,0.165
 us,OST,2025-06,jump,0.029
 us,OTLK,2019-04,jump,0.170
 us,OTLK,2023-08,jump,0.132
+us,OWLS,2026-12,jump,0.163
 us,PAPL,2025-05,jump,0.186
 us,PARA,2023-12,jump,0.176
 us,PARA,2026-11,jump,0.008
@@ -1510,6 +1554,7 @@ us,PLX,2005-12,jump,21.250
 us,PLX,2007-10,jump,0.148
 us,PMAX,2025-01,jump,0.178
 us,PMAX,2026-03,jump,0.142
+us,PMAX,2026-12,jump,0.193
 us,PN,2026-08,jump,0.153
 us,POCI,2008-12,jump,0.089
 us,POCI,2010-07,flicker,0.008
@@ -1574,18 +1619,22 @@ us,RDGT,2026-03,jump,0.019
 us,RDWU,2026-05,flicker,5.780
 us,RDWU,2026-06,jump,0.199
 us,REAI,2023-05,gap,39/42
+us,REED,2026-12,jump,5.017
 us,RENX,2025-12,jump,0.179
 us,RETO,2023-05,jump,0.050
 us,RETO,2026-09,jump,0.086
+us,RETO,2026-12,jump,0.000
 us,RGC,2025-03,jump,6.930
 us,RGC,2025-05,jump,14.617
 us,RGLD,1992-06,jump,6.000
 us,RGS,2024-06,jump,5.374
 us,RGTI,2024-12,jump,5.003
-us,RIBBU,2026-11,jump,5.038
+us,RIBBU,2026-11,flicker,5.038
+us,RIBBU,2026-12,jump,0.122
 us,RIME,1997-12,flicker,16.000
 us,RIME,1998-01,flicker,0.188
 us,RIME,2011-11,jump,5.500
+us,RIME,2026-12,jump,0.111
 us,RKDA,2018-03,jump,5.408
 us,RKLZ,2025-10,gap,12/13
 us,RKLZ,2026-04,jump,0.151
@@ -1598,6 +1647,7 @@ us,ROKU,2017-08,gap,102/111
 us,RPGL,2026-02,jump,0.188
 us,RPGL,2026-05,jump,0.128
 us,RPGL,2026-06,jump,0.199
+us,RTAI,2020-10,gap,58/75
 us,RTB,2018-07,jump,6.000
 us,RUBI,2026-02,jump,0.144
 us,RUBI,2026-05,jump,0.166
@@ -1606,7 +1656,6 @@ us,RVSN,2024-01,flicker,9.777
 us,RVSN,2024-02,jump,0.192
 us,RVSN,2026-02,jump,0.029
 us,RYDE,2024-09,jump,0.107
-us,RYDE,2026-01,jump,170.192
 us,RYM,2024-11,jump,18.917
 us,RZAI,2026-11,jump,0.177
 us,SAFE,1993-12,jump,0.065
@@ -1639,14 +1688,18 @@ us,SITC,2026-11,jump,0.179
 us,SKYA,2025-01,jump,0.190
 us,SKYA,2025-03,jump,0.105
 us,SLNH,2025-09,jump,5.000
+us,SLTE,2026-12,jump,0.066
 us,SLXN,2024-08,jump,0.122
 us,SLXN,2024-11,jump,9.458
 us,SLXN,2026-08,jump,0.197
+us,SLXN,2026-12,jump,0.175
 us,SM,2020-03,flicker,0.186
 us,SMHB,2018-11,gap,80/97
 us,SMJF,2026-08,jump,0.187
 us,SMMT,2018-06,jump,0.184
 us,SMMT,2022-12,jump,5.312
+us,SMTI,1998-04,flicker,0.018
+us,SMTI,1998-05,jump,38.333
 us,SMTI,2000-01,jump,10.000
 us,SMTI,2003-06,flicker,10.100
 us,SMTI,2007-02,flicker,9.000
@@ -1672,6 +1725,7 @@ us,SPRC,2026-10,jump,0.143
 us,SROI,2023-02,gap,42/45
 us,SRTM,2026-10,jump,0.074
 us,SRTM,2026-11,jump,0.159
+us,SRTM,2026-12,jump,0.125
 us,SRXH,2014-05,jump,5.500
 us,SRXH,2014-08,jump,0.032
 us,SRXH,2014-11,jump,27.143
@@ -1711,6 +1765,7 @@ us,SWKHL,2023-09,gap,34/37
 us,SXTC,2026-01,jump,0.019
 us,SXTC,2026-07,jump,0.029
 us,SXTC,2026-10,jump,0.011
+us,SXTC,2026-12,jump,0.006
 us,TACK,2026-04,jump,0.102
 us,TANH,2015-10,jump,0.196
 us,TAOP,2006-11,jump,5.347
@@ -1720,6 +1775,7 @@ us,TARA,2019-03,jump,0.173
 us,TC,2022-11,jump,0.119
 us,TDIC,2025-10,jump,0.087
 us,TDTH,2025-07,jump,6.074
+us,TDTH,2026-12,jump,0.167
 us,TENX,2000-02,jump,6.821
 us,TENX,2026-08,jump,0.134
 us,TESL,2020-12,gap,65/70
@@ -1740,9 +1796,12 @@ us,TOPS,2017-05,jump,0.055
 us,TOPS,2017-06,jump,0.087
 us,TOPS,2017-08,jump,0.073
 us,TPST,2023-10,jump,13.443
+us,TRNR,2026-12,jump,0.080
 us,TRON,2025-06,jump,13.478
 us,TSGB,2026-10,jump,0.148
+us,TTMX,2026-12,jump,14.256
 us,TVGN,2024-10,jump,6.875
+us,TVGN,2026-12,jump,0.172
 us,TVRD,2025-10,jump,0.119
 us,TXMD,2009-07,flicker,8.824
 us,TXMD,2009-08,flicker,0.133
@@ -1752,6 +1811,7 @@ us,UCAR,2026-03,flicker,0.026
 us,UCO,2020-03,jump,0.145
 us,UDI,2022-06,gap,37/54
 us,UFG,2025-10,jump,0.145
+us,UK,2026-12,jump,0.166
 us,ULTI,2025-09,gap,13/14
 us,UMAC,2024-11,jump,10.016
 us,UONE,2020-06,jump,15.458
@@ -1784,6 +1844,7 @@ us,VMAR,2025-12,jump,0.163
 us,VNDA,2009-05,jump,14.495
 us,VNTG,2025-10,jump,0.119
 us,VOR,2025-06,jump,8.100
+us,VRNS,2014-02,gap,138/155
 us,VRXA,2026-06,jump,0.196
 us,VSA,2025-11,jump,0.054
 us,VSME,2023-10,jump,0.191
@@ -1800,10 +1861,12 @@ us,WEED,2022-04,gap,39/56
 us,WETO,2026-07,jump,0.103
 us,WETO,2026-09,jump,0.184
 us,WFF,2026-10,jump,0.022
+us,WFF,2026-12,jump,0.054
 us,WHLR,2023-10,jump,0.193
 us,WHLR,2026-07,jump,0.095
 us,WHLR,2026-10,jump,0.079
-us,WHLRL,2021-09,gap,51/63
+us,WHLR,2026-12,jump,0.179
+us,WHLRL,2021-09,gap,52/64
 us,WKHS,2020-06,jump,7.012
 us,WKSP,2002-11,jump,0.143
 us,WKSP,2003-04,jump,10.000
@@ -1828,6 +1891,7 @@ us,WZRD,2025-05,gap,17/18
 us,XCH,2024-12,jump,0.136
 us,XCUR,2024-11,jump,9.733
 us,XHG,2025-04,jump,0.144
+us,XHG,2026-12,jump,0.029
 us,XHLD,2026-08,flicker,9.090
 us,XHLD,2026-09,jump,0.071
 us,XNDX,2026-09,jump,0.159
@@ -1850,14 +1914,15 @@ us,YHC,2025-03,jump,0.129
 us,YHC,2026-06,jump,0.088
 us,YHNA,2024-10,gap,22/24
 us,YHNAU,2024-08,gap,24/26
-us,YI,2025-01,jump,9.387
 us,YMAT,2026-05,jump,5.502
+us,YMAT,2026-12,jump,0.157
 us,YYAI,2022-06,jump,0.156
 us,YYAI,2025-10,jump,0.022
 us,YYAI,2026-07,jump,0.016
 us,ZBAO,2026-10,jump,0.051
 us,ZCMD,2026-05,jump,0.077
 us,ZCMD,2026-06,jump,0.068
+us,ZCMD,2026-12,jump,0.019
 us,ZDAI,2024-11,jump,0.166
 us,ZEPP,2025-07,jump,5.060
 us,ZJYL,2023-12,jump,10.310
@@ -1866,4 +1931,4 @@ us,ZNB,2024-10,jump,0.147
 us,ZNB,2025-08,jump,0.074
 us,ZNB,2026-03,jump,0.076
 us,ZYMX,2024-09,jump,0.089
-us,ZYN,2026-11,jump,0.053
+us,ZYN,2026-11,flicker,0.053
