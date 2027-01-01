@@ -593,14 +593,23 @@ def build_etf(today):
     #   전액 상환이라 한 회차가 주가만큼 크다. 정상 분배와 섞으면 연배당이 수백 배로 뛴다.
     #   (예: TIME 미국배당다우존스액티브 0036D0 — 월 52원짜리가 청산 12,998원으로 잡혔다)
     cut = (today - timedelta(days=365)).strftime("%Y%m%d")
-    by, prior, dropped = {}, {}, 0
+    by, prior, paid, latest, dropped = {}, {}, [], {}, 0
     for r in recs:
         if r["amt"] <= 0:
             continue
         if r.get("kind") and r["kind"] != "이익분배":
             dropped += r["date"] > cut
             continue
-        (by if r["date"] > cut else prior).setdefault(r["code"], []).append(r)
+        paid.append(r)
+        latest[r["code"]] = max(latest.get(r["code"], ""), r["date"])
+    # ★ 월말 기준일은 영업일에 밀려 1년 전 같은 회차와 간격이 365일보다 짧아진다
+    #   (2025-01-31 → 2026-01-30 = 364일). 365일 창만 쓰면 월분배가 13회가 되므로
+    #   최신 회차에서 360일 이상 떨어진 회차도 뺀다. 월 2회(약 350일)·주배당(357일)은 안 걸린다.
+    yago = {c: (datetime.strptime(d, "%Y%m%d") - timedelta(days=360)).strftime("%Y%m%d")
+            for c, d in latest.items()}
+    for r in paid:
+        keep = r["date"] > max(cut, yago[r["code"]])
+        (by if keep else prior).setdefault(r["code"], []).append(r)
     if dropped:
         print(f"  이익분배가 아닌 회차 {dropped}건 제외 (청산분배 등)", file=sys.stderr)
 

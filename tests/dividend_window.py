@@ -1,7 +1,7 @@
 """개별주 결산배당 '최근 1년' 창 점검 (네트워크 없음).  python tests/dividend_window.py"""
 import os
 import sys
-from datetime import date
+from datetime import date, timedelta
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import build_dividends as bd  # noqa: E402
@@ -41,4 +41,39 @@ bd.append_history = lambda recs: None
 bd.load_prices = lambda: {}
 bd.tracker_tax = lambda today: {}
 assert bd.build_etf(date(2027, 12, 30))["E"][5] == 12
+
+
+# 월말 기준일이 영업일에 밀려 1년 전 회차와 364일 이하여도 13회가 되지 않는다
+def etf(today, days, *extra):
+    recs = [(d, 10, "이익분배") for d in days] + list(extra)
+    bd.seibro_incremental = lambda *a: [
+        {"code": "E", "date": d, "amt": a, "pay": "", "kind": k} for d, a, k in recs]
+    return bd.build_etf(today)["E"]
+
+
+def every(step, n, last=date(2027, 1, 29)):
+    return [(last - timedelta(days=step * i)).strftime("%Y%m%d") for i in range(n)]
+
+
+M = ["20260130", "20260227", "20260331", "20260430", "20260529", "20260630", "20260731",
+     "20260831", "20260930", "20261030", "20261130", "20261230", "20270129", "20270226"]
+assert etf(date(2026, 1, 30), ["20250131", "20250228", "20250331", "20250430", "20250530",
+                               "20250630", "20250731", "20250829", "20250930", "20251031",
+                               "20251128", "20251230", "20260130"])[5] == 12
+assert etf(date(2027, 1, 28), M[:12])[5] == 12          # 새 회차 전날: 1년 전 회차 유지
+assert etf(date(2027, 1, 29), M[:13])[5] == 12
+assert etf(date(2027, 2, 26), M[:14])[5] == 12
+# 월 2회·주배당·분기·연 1회
+half = [d for m in M[:13] for d in (m[:6] + "15", m)][1:]         # 2026-01-30 ~ 2027-01-29, 25회
+assert etf(date(2027, 1, 29), half)[5] == 24
+assert etf(date(2027, 1, 15), half[:-1])[5] == 24             # 간격 350일은 안 뺀다
+assert etf(date(2027, 1, 29), every(7, 53))[5] == 52
+assert etf(date(2027, 1, 29), every(7, 52))[5] == 52
+assert etf(date(2027, 1, 29), M[:13:3])[5] == 4
+assert etf(date(2027, 1, 29), ["20260130", "20270129"])[5] == 1
+# 중간에 낀 특별분배는 세고, 특별 표시도 남는다
+row = etf(date(2027, 1, 29), M[:13], ("20260715", 100, "이익분배"))
+assert row[5] == 13 and row[14]
+# 청산분배는 세지 않고, '최신 회차' 로도 쓰지 않는다
+assert etf(date(2027, 1, 28), M[:12], ("20270127", 12000, "청산분배"))[5] == 12
 print("OK")
