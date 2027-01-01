@@ -6,7 +6,7 @@
   stock  국내 주식 배당     → data/history/kr_stock_dividends.csv
          열: 종목코드,기준일,지급일,주당금액,구분,종목명
 
-build_dividends.py 는 최근 760일만 받아 연배당을 계산한다. 이 스크립트는 백테스트용으로
+build_dividends.py 는 최근 930일만 받아 연배당을 계산한다. 이 스크립트는 백테스트용으로
 상장 초기까지 거슬러 받는다. 요청 형식은 build_dividends.py 의 seibro()/seibro_stock() 과 같다.
 
 ★ 금액은 '당시 1주' 기준이다. 가격 이력(네이버)은 분할 보정값이므로 주식은

@@ -72,8 +72,9 @@ HEADER = ["종목코드", "구분", "주당배당금", "배당수익률", "지�
           "연배당_실지급", "연배당_연환산", "과표_실지급", "지급월", "회차내역",
           "최근지급일", "출처", "갱신시각", "특별배당"]
 STAMP_COL = HEADER.index("갱신시각")
-# 특별배당이 결산배당인지 가리려면 작년 같은 시기 회차가 필요하다. 그래서 2년치를 받는다.
-LOOKBACK_DAYS = 760
+# 특별배당이 결산배당인지 가리려면 작년 같은 시기 회차가 필요하다.
+# 지난 12월분은 470일까지 남고(stock_window) 비교 대상은 그보다 460일 전까지라(split_special) 930일.
+LOOKBACK_DAYS = 930
 
 
 def now_kst():
@@ -166,7 +167,7 @@ def seibro(frm, to):
     hdr = {"User-Agent": UA["User-Agent"], "Referer": SEIBRO_REF,
            "Content-Type": "application/xml; charset=UTF-8"}
     out, seen, off = [], set(), 1
-    while off < 6000:
+    while off < 20000:      # ETF 930일치가 6,000행을 넘는다. 낮으면 오래된 회차가 조용히 잘린다
         xml = ("<reqParam action='exerInfoDtramtPayStatPlist'"
                " task='ksd.safe.bip.cnts.etf.process.EtfExerInfoPTask'>"
                "<MENU_NO value='179'/><CMM_BTN_ABBR_NM value='조회'/>"
@@ -372,7 +373,7 @@ def stock_window(recs, today):
     by, prior = {}, {}
     for r in paid:
         d = r["date"]
-        keep = d >= cut or (d >= hold and d[4:6] == "12"
+        keep = d > cut or (d >= hold and d[4:6] == "12"
                             and latest[r["code"]] < f"{int(d[:4]) + 1}1201")
         (by if keep else prior).setdefault(r["code"], []).append(r)
     return by, prior
@@ -597,9 +598,9 @@ def build_etf(today):
         if r["amt"] <= 0:
             continue
         if r.get("kind") and r["kind"] != "이익분배":
-            dropped += r["date"] >= cut
+            dropped += r["date"] > cut
             continue
-        (by if r["date"] >= cut else prior).setdefault(r["code"], []).append(r)
+        (by if r["date"] > cut else prior).setdefault(r["code"], []).append(r)
     if dropped:
         print(f"  이익분배가 아닌 회차 {dropped}건 제외 (청산분배 등)", file=sys.stderr)
 
