@@ -362,7 +362,9 @@ def build_stocks_seibro(today, krx):
     if not recs:
         return {}, False
 
-    cut = (today - timedelta(days=365)).strftime("%Y%m%d")
+    # 1월에는 전년 12/31 기준 결산배당이 365일 창 밖으로 밀려 개별주가 절반 가까이 빠진다(2027-01-01 실측).
+    # 1월 한 달만 창을 15일 넓혀 전년 말 기준일을 붙잡는다.
+    cut = (today - timedelta(days=380 if today.month == 1 else 365)).strftime("%Y%m%d")
     by, prior = {}, {}
     for r in recs:
         # 무배당·주식배당·현물배당은 현금이 0 이라 여기서 자연히 빠진다.
