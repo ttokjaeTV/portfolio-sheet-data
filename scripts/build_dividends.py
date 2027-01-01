@@ -353,6 +353,31 @@ def seibro_stock(frm, to):
     return out
 
 
+def stock_window(recs, today):
+    """개별주 현금배당 회차 → ({코드: 최근 1년 회차}, {코드: 그 이전 회차}).
+
+    결산배당(12월 기준일)은 올해분 금액이 2~3월에야 정해지는 곳이 많아 365일 창만 쓰면
+    1월에 통째로 빠진다(2027-01-01: 2,511→1,720행). 지난 12월분은 그다음 12월 이후 회차가
+    아직 없을 때만, 최장 470일(이듬해 4월 중순)까지 남긴다. 창 자체를 넓히면 올해분이
+    이미 정해진 종목은 두 번 더해진다.
+    """
+    cut = (today - timedelta(days=365)).strftime("%Y%m%d")
+    hold = (today - timedelta(days=470)).strftime("%Y%m%d")
+    # 무배당·주식배당·현물배당은 현금이 0 이라 여기서 자연히 빠진다.
+    # 반대로 '동시배당'(현금+주식 동시)은 현금 부분이 있으니 세야 한다.
+    paid = [r for r in recs if r["amt"] > 0]
+    latest = {}
+    for r in paid:
+        latest[r["code"]] = max(latest.get(r["code"], ""), r["date"])
+    by, prior = {}, {}
+    for r in paid:
+        d = r["date"]
+        keep = d >= cut or (d >= hold and d[4:6] == "12"
+                            and latest[r["code"]] < f"{int(d[:4]) + 1}1201")
+        (by if keep else prior).setdefault(r["code"], []).append(r)
+    return by, prior
+
+
 def build_stocks_seibro(today, krx):
     """세이브로 회차별 배당 → {코드: 행}. 배당수익률은 KRX 값이 있으면 쓴다."""
     frm = (today - timedelta(days=LOOKBACK_DAYS)).strftime("%Y%m%d")
@@ -362,17 +387,7 @@ def build_stocks_seibro(today, krx):
     if not recs:
         return {}, False
 
-    # 1월에는 전년 12/31 기준 결산배당이 365일 창 밖으로 밀려 개별주가 절반 가까이 빠진다(2027-01-01 실측).
-    # 1월 한 달만 창을 15일 넓혀 전년 말 기준일을 붙잡는다.
-    cut = (today - timedelta(days=380 if today.month == 1 else 365)).strftime("%Y%m%d")
-    by, prior = {}, {}
-    for r in recs:
-        # 무배당·주식배당·현물배당은 현금이 0 이라 여기서 자연히 빠진다.
-        # 반대로 '동시배당'(현금+주식 동시)은 현금 부분이 있으니 세야 한다.
-        if r["amt"] <= 0:
-            continue
-        (by if r["date"] >= cut else prior).setdefault(r["code"], []).append(r)
-
+    by, prior = stock_window(recs, today)
     px = load_prices()
     out, nsp = {}, 0
     for code, rows in by.items():
