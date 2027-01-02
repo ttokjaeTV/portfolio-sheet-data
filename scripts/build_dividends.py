@@ -354,27 +354,61 @@ def seibro_stock(frm, to):
     return out
 
 
+def last_year_dates(rows):
+    """한 종목의 회차들에서, 올해 회차가 이미 나온 '1년 전 같은 회차' 의 기준일 집합.
+
+    기준일은 해마다 며칠~몇 달씩 움직여 365일 창에 작년분과 올해분이 같이 잡힌다
+    (네이버 2026-02-27: 1,130+2,630). 기준일 간격만으로는 새로 생긴 중간배당과 못 가리므로
+    (더존비즈온 결산 이동 333일, 현대엘리베이터 중간배당 334일) 지급일 간격을 먼저 본다.
+    창 안만 보지 말고 지난 회차 전부에서 가장 1년에 가까운 하나를 고른 뒤 합격을 따진다.
+    그러지 않으면 결산분의 짝으로 작년 1분기분이 잡힌다(KT·HD현대).
+    """
+    def days(a, b, k):
+        return (datetime.strptime(b[k], "%Y%m%d") - datetime.strptime(a[k], "%Y%m%d")).days
+
+    def gap(a, b):
+        return days(a, b, "pay" if a.get("pay") and b.get("pay") else "date")
+
+    out = set()
+    for b in rows:
+        past = [a for a in rows if a["date"] < b["date"]]
+        if not past:
+            continue
+        # 지급일만 보면 결산분과 1분기분의 지급일이 붙은 곳(제노레이)에서 1분기분이 짝이 된다
+        a = min(past, key=lambda x: abs(gap(x, b) - 365) + abs(days(x, b, "date") - 365))
+        if a.get("pay") and b.get("pay"):
+            same = 340 <= gap(a, b) <= 400 and days(a, b, "date") >= 270
+        else:                       # 지급일 미정: 기준일이 거의 그대로일 때만
+            same = gap(a, b) >= 345
+        if same:
+            out.add(a["date"])
+    return out
+
+
 def stock_window(recs, today):
     """개별주 현금배당 회차 → ({코드: 최근 1년 회차}, {코드: 그 이전 회차}).
 
     결산배당(12월 기준일)은 올해분 금액이 2~3월에야 정해지는 곳이 많아 365일 창만 쓰면
     1월에 통째로 빠진다(2027-01-01: 2,511→1,720행). 지난 12월분은 그다음 12월 이후 회차가
     아직 없을 때만, 최장 470일(이듬해 4월 중순)까지 남긴다. 창 자체를 넓히면 올해분이
-    이미 정해진 종목은 두 번 더해진다.
+    이미 정해진 종목은 두 번 더해진다. 창 안이라도 올해 회차가 나온 작년 회차는 뺀다.
     """
     cut = (today - timedelta(days=365)).strftime("%Y%m%d")
     hold = (today - timedelta(days=470)).strftime("%Y%m%d")
     # 무배당·주식배당·현물배당은 현금이 0 이라 여기서 자연히 빠진다.
     # 반대로 '동시배당'(현금+주식 동시)은 현금 부분이 있으니 세야 한다.
     paid = [r for r in recs if r["amt"] > 0]
-    latest = {}
+    hist = {}
     for r in paid:
-        latest[r["code"]] = max(latest.get(r["code"], ""), r["date"])
+        hist.setdefault(r["code"], []).append(r)
+    latest = {c: max(r["date"] for r in rows) for c, rows in hist.items()}
+    gone = {c: last_year_dates(rows) for c, rows in hist.items()}
     by, prior = {}, {}
     for r in paid:
         d = r["date"]
         keep = d > cut or (d >= hold and d[4:6] == "12"
                             and latest[r["code"]] < f"{int(d[:4]) + 1}1201")
+        keep = keep and d not in gone[r["code"]]
         (by if keep else prior).setdefault(r["code"], []).append(r)
     return by, prior
 
