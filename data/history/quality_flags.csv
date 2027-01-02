@@ -1413,6 +1413,7 @@ us,MTEN,2026-01,jump,0.012
 us,MTNB,2024-10,jump,0.175
 us,MTVA,2018-08,jump,0.191
 us,MTVA,2022-11,jump,0.189
+us,MTXL,2026-12,jump,8.682
 us,MUD,2026-03,jump,0.116
 us,MWYN,2025-06,jump,0.178
 us,MXC,1996-02,jump,0.150
@@ -1716,6 +1717,7 @@ us,SMX,2026-05,jump,0.197
 us,SNDL,2020-11,jump,5.062
 us,SNGX,1996-06,jump,6.667
 us,SNGX,2011-09,jump,0.143
+us,SNTI,2022-06,jump,0.198
 us,SOAR,2023-12,jump,0.189
 us,SPHL,2025-03,jump,0.131
 us,SPRB,2024-03,jump,0.157
@@ -1906,10 +1908,10 @@ us,YAAS,2025-09,jump,0.130
 us,YDKG,2024-08,jump,0.153
 us,YDKG,2025-10,jump,0.017
 us,YFOR,2025-09,jump,0.145
-us,YFOR,2026-03,jump,0.110
-us,YFOR,2026-05,jump,0.191
+us,YFOR,2026-03,jump,0.111
+us,YFOR,2026-05,jump,0.192
 us,YFOR,2026-10,jump,0.094
-us,YFOR,2026-11,jump,0.158
+us,YFOR,2026-11,jump,0.145
 us,YHC,2025-03,jump,0.129
 us,YHC,2026-06,jump,0.088
 us,YHNA,2024-10,gap,22/24
